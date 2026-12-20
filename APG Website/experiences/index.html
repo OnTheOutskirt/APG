@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../assets/css/site.css?v=20261219design5">
   <link rel="stylesheet" href="../assets/css/design-a.css?v=20261220mobile1">
-  <link rel="stylesheet" href="../assets/css/experiences.css?v=20261220mobile1">
+  <link rel="stylesheet" href="../assets/css/experiences.css?v=20261220exp7">
 </head>
 <body class="is-design-a exp-hub" data-root="../">
   <div id="site-header"></div>
@@ -36,16 +36,23 @@
       <div class="exp-catalog__inner">
         <h2 class="visually-hidden" id="exp-catalog-title">Experience gallery</h2>
 
-        <div class="exp-filters" role="toolbar" aria-label="Filter experiences">
+        <div class="exp-filters" aria-label="Filter experiences">
           <div class="exp-filters__group" role="group" aria-label="Filter by program">
-            <button class="exp-filter is-active" type="button" data-exp-program="all" aria-pressed="true">All Experiences</button>
-            <button class="exp-filter" type="button" data-exp-program="incentive" aria-pressed="false">Incentive Travel</button>
-            <button class="exp-filter" type="button" data-exp-program="meetings" aria-pressed="false">Meetings &amp; Events</button>
-            <button class="exp-filter" type="button" data-exp-program="affinity" aria-pressed="false">Affinity Travel</button>
+            <p class="exp-filters__label" id="exp-filter-program-label">Program</p>
+            <div class="exp-filters__chips" aria-labelledby="exp-filter-program-label">
+              <button class="exp-filter is-active" type="button" data-exp-program="all" aria-pressed="true">All Experiences</button>
+              <button class="exp-filter" type="button" data-exp-program="incentive" aria-pressed="false">Incentive Travel</button>
+              <button class="exp-filter" type="button" data-exp-program="meetings" aria-pressed="false">Meetings &amp; Events</button>
+              <button class="exp-filter" type="button" data-exp-program="affinity" aria-pressed="false">Affinity Travel</button>
+            </div>
           </div>
           <div class="exp-filters__group" role="group" aria-label="Filter by location">
-            <button class="exp-filter" type="button" data-exp-region="north-america" aria-pressed="false">North America</button>
-            <button class="exp-filter" type="button" data-exp-region="europe" aria-pressed="false">Europe</button>
+            <p class="exp-filters__label" id="exp-filter-location-label">Location</p>
+            <div class="exp-filters__chips" aria-labelledby="exp-filter-location-label">
+              <button class="exp-filter is-active" type="button" data-exp-region="all" aria-pressed="true">All Locations</button>
+              <button class="exp-filter" type="button" data-exp-region="north-america" aria-pressed="false">North America</button>
+              <button class="exp-filter" type="button" data-exp-region="europe" aria-pressed="false">Europe</button>
+            </div>
           </div>
         </div>
 
@@ -190,6 +197,6 @@
   </main>
   <div id="site-footer"></div>
   <script src="../assets/js/site.js?v=20261220legal1"></script>
-  <script src="../assets/js/experiences.js?v=20261220exp2"></script>
+  <script src="../assets/js/experiences.js?v=20261220exp3"></script>
 </body>
 </html>

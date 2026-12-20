@@ -7,7 +7,7 @@
   if (!programButtons.length || !cards.length) return;
 
   let program = "all";
-  let region = "";
+  let region = "all";
 
   function setPressed(buttons, attr, value) {
     buttons.forEach((button) => {
@@ -22,7 +22,9 @@
 
     cards.forEach((card) => {
       const programMatch = program === "all" || card.getAttribute("data-program") === program;
-      const regionMatch = !region || card.getAttribute("data-region") === region;
+      const cardRegion = card.getAttribute("data-region") || "";
+      const regionMatch =
+        region === "all" || (cardRegion !== "" && cardRegion === region);
       const match = programMatch && regionMatch;
       card.hidden = !match;
       if (match) visible += 1;
@@ -36,17 +38,14 @@
 
   programButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      const next = button.getAttribute("data-exp-program") || "all";
-      program = next;
-      if (next === "all") region = "";
+      program = button.getAttribute("data-exp-program") || "all";
       applyFilters();
     });
   });
 
   regionButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      const next = button.getAttribute("data-exp-region") || "";
-      region = region === next ? "" : next;
+      region = button.getAttribute("data-exp-region") || "all";
       applyFilters();
     });
   });

@@ -81,15 +81,42 @@ body.is-design-a.exp-hub {
 
 .exp-filters {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: 18px;
   max-width: 100%;
   margin: 0 0 36px;
 }
 
+@media (min-width: 981px) {
+  .exp-filters {
+    flex-flow: row wrap;
+    align-items: flex-start;
+    gap: 28px 40px;
+  }
+}
+
 .exp-filters__group {
-  display: contents;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.exp-filters__label {
+  margin: 0;
+  color: rgba(38, 38, 38, 0.58);
+  font-family: var(--da-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.exp-filters__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .exp-filter {
