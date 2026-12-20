@@ -1,0 +1,198 @@
+/* Homepage What We Create and Our Family of Brands. Loaded after design-a.css. */
+
+.da-offer {
+  background: #142c40;
+  color: #faf9f6;
+  padding: 34px 0 60px;
+}
+
+.da-offer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: clamp(28px, 3.4vw, 52px);
+  align-items: start;
+}
+
+.da-offer__label {
+  color: rgba(250, 249, 246, 0.72);
+}
+
+.da-offer h3.da-offer__label {
+  color: rgba(250, 249, 246, 0.72);
+}
+
+.da-offer h4 {
+  color: #ffffff;
+}
+
+.da-offer__create {
+  padding-right: 0;
+}
+
+.da-offer__brands {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.da-offer__list li {
+  border-bottom: 1px solid rgba(250, 249, 246, 0.14);
+}
+
+.da-offer__list h4 {
+  color: #ffffff;
+}
+
+.da-offer__list p {
+  color: rgba(250, 249, 246, 0.86);
+}
+
+.da-offer__brand-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+a.da-offer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 100%;
+  padding: 22px 20px 20px;
+  background: #faf9f6;
+  border-radius: 10px;
+  color: #262626;
+  text-decoration: none;
+}
+
+.da-offer__logo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+.da-offer__brand img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 42px;
+  object-fit: contain;
+  object-position: left center;
+  background: transparent;
+  filter: none;
+}
+
+.da-offer__brand p {
+  margin: 16px 0 0;
+  max-width: none;
+  color: #262626;
+  font-family: var(--da-sans);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.da-offer__brand .da-diff__link {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.da-offer .da-diff__link {
+  color: #faf9f6;
+}
+
+.da-offer .da-diff__link:hover,
+.da-offer .da-diff__link:focus-visible {
+  color: #ffffff;
+  opacity: 0.82;
+}
+
+.da-offer .da-diff__link:focus-visible {
+  outline: 2px solid #faf9f6;
+  outline-offset: 4px;
+  outline-color: #faf9f6;
+}
+
+.da-offer a.da-offer__brand .da-diff__link,
+.da-offer a.da-offer__brand:hover .da-diff__link,
+.da-offer a.da-offer__brand:focus-visible .da-diff__link {
+  color: #142c40;
+  opacity: 1;
+}
+
+.da-offer a.da-offer__brand:hover {
+  background: #ffffff;
+}
+
+.da-offer a.da-offer__brand:focus-visible {
+  outline: 2px solid #faf9f6;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .da-offer a.da-offer__brand:hover .da-diff__link::after,
+  .da-offer a.da-offer__brand:focus-visible .da-diff__link::after {
+    transform: translateX(3px);
+  }
+}
+
+@media (max-width: 980px) {
+  .da-offer {
+    padding: 29px 0 52px;
+  }
+
+  .da-offer__inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .da-offer__create {
+    padding-right: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .da-offer__brands {
+    padding-left: 0;
+    padding-top: 0;
+    border-left: 0;
+  }
+
+  .da-offer__brand-list {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .da-offer__logo {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .da-offer {
+    padding: 24px 0 44px;
+  }
+
+  .da-offer__brand-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  a.da-offer__brand {
+    padding: 20px 18px 18px;
+  }
+
+  .da-offer__logo {
+    width: 100%;
+    padding: 0;
+  }
+
+  .da-offer__brand img {
+    height: 46px;
+  }
+}

@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+node_modules/
+.vercel
+meta-pages.json
+meta-posts.json
+
+# Instagram Graph API secrets (never commit tokens)
+scripts/instagram-config.json
+.env
+.env.*
+!.env.example

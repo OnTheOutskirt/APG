@@ -1,0 +1,437 @@
+@font-face {
+  font-family: "AlternateGotNo1D";
+  src: url("../fonts/AlternateGotNo1D-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --inq-navy: #142c40;
+  --inq-off: #faf9f6;
+  --inq-white: #ffffff;
+  --inq-char: #262626;
+  --inq-copy: #3d4c56;
+  --inq-line: rgba(20, 44, 64, 0.14);
+  --inq-heading: "AlternateGotNo1D", "Arial Narrow", Impact, sans-serif;
+  --inq-sans: "Source Sans 3", "Segoe UI", Calibri, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body.is-inquiry {
+  background: var(--inq-off);
+  color: var(--inq-char);
+  font-family: var(--inq-sans);
+}
+
+.inq {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.inq-visual {
+  position: relative;
+  height: 28vh;
+  min-height: 180px;
+  overflow: hidden;
+  background: var(--inq-navy);
+}
+
+.inq-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+  filter: saturate(0.78) contrast(0.92) brightness(0.97);
+}
+
+.inq-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 44, 64, 0.2);
+  pointer-events: none;
+}
+
+.inq-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--inq-off);
+  min-height: 0;
+  overflow: auto;
+}
+
+.inq-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px 8px;
+}
+
+.inq-logo img {
+  display: block;
+  width: 132px;
+  height: auto;
+}
+
+.inq-return {
+  color: var(--inq-navy);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.inq-return:hover,
+.inq-return:focus-visible {
+  text-decoration: underline;
+}
+
+.inq-progress {
+  padding: 8px 20px 0;
+}
+
+.inq-progress__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.inq-progress__step,
+.inq-progress__pct {
+  margin: 0;
+  color: var(--inq-navy);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.inq-progress__track {
+  height: 3px;
+  background: rgba(20, 44, 64, 0.12);
+  overflow: hidden;
+}
+
+.inq-progress__bar {
+  display: block;
+  height: 100%;
+  width: 20%;
+  background: var(--inq-navy);
+  transition: width 0.35s ease;
+}
+
+.inq-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 20px 12px;
+  min-height: 0;
+}
+
+.inq-screen[hidden] {
+  display: none;
+}
+
+.inq-screen[data-screen="intro"]:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+}
+
+.inq-screen.is-entering {
+  animation: inq-in 0.32s ease;
+}
+
+.inq-screen h1 {
+  margin: 0 0 12px;
+  color: var(--inq-navy);
+  font-family: var(--inq-heading);
+  font-size: clamp(2rem, 8vw, 3.15rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.inq-lead,
+.inq-note {
+  margin: 0 0 22px;
+  max-width: 34rem;
+  color: var(--inq-copy);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.inq-note {
+  font-size: 0.95rem;
+}
+
+.inq-options {
+  display: grid;
+  gap: 10px;
+}
+
+.inq-option,
+.inq-primary,
+.inq-skip,
+.inq-back {
+  font-family: var(--inq-sans);
+}
+
+.inq-option {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 18px;
+  border: 1px solid var(--inq-line);
+  background: var(--inq-white);
+  color: var(--inq-navy);
+  font-size: 1.02rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+
+.inq-option:hover,
+.inq-option:focus-visible,
+.inq-option.is-selected {
+  border-color: var(--inq-navy);
+  background: #fff;
+}
+
+.inq-option.is-selected {
+  box-shadow: inset 3px 0 0 var(--inq-navy);
+}
+
+.inq-option:focus-visible,
+.inq-primary:focus-visible,
+.inq-skip:focus-visible,
+.inq-back:focus-visible,
+.inq-return:focus-visible,
+.inq-call a:focus-visible {
+  outline: 2px solid var(--inq-navy);
+  outline-offset: 3px;
+}
+
+.inq-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 22px;
+  border: 0;
+  background: var(--inq-navy);
+  color: var(--inq-off);
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.inq-primary:hover {
+  background: #0f2233;
+}
+
+.inq-skip,
+.inq-back {
+  border: 0;
+  background: transparent;
+  color: var(--inq-navy);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.inq-skip {
+  margin-top: 16px;
+}
+
+.inq-form {
+  display: grid;
+  gap: 14px;
+}
+
+.inq-field {
+  display: grid;
+  gap: 6px;
+}
+
+.inq-field span {
+  color: var(--inq-navy);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.inq-field small {
+  color: var(--inq-copy);
+  font-weight: 400;
+}
+
+.inq-field input,
+.inq-field textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--inq-line);
+  background: var(--inq-white);
+  color: var(--inq-char);
+  font-family: var(--inq-sans);
+  font-size: 1rem;
+}
+
+.inq-field input:focus,
+.inq-field textarea:focus {
+  outline: 2px solid var(--inq-navy);
+  outline-offset: 1px;
+}
+
+.inq-field.is-invalid input,
+.inq-field.is-invalid textarea {
+  border-color: #8a2f2f;
+}
+
+.inq-error {
+  color: #8a2f2f;
+  font-size: 0.86rem;
+  font-style: normal;
+}
+
+.inq-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 20px 22px;
+}
+
+.inq-call {
+  margin: 0 0 0 auto;
+  color: var(--inq-copy);
+  font-size: 0.92rem;
+}
+
+.inq-call a {
+  color: var(--inq-navy);
+  font-weight: 600;
+}
+
+.inq-calendly {
+  margin-top: 22px;
+  min-height: 720px;
+  background: var(--inq-white);
+}
+
+.inq-calendly iframe {
+  display: block;
+  width: 100%;
+  min-height: 720px;
+  border: 0;
+}
+
+@keyframes inq-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inq-screen.is-entering,
+  .inq-progress__bar,
+  .inq-option {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (min-width: 900px) {
+  html,
+  body.is-inquiry {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .inq {
+    flex-direction: row;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+  }
+
+  .inq-visual {
+    width: 44%;
+    height: 100%;
+    min-height: 0;
+    position: relative;
+  }
+
+  .inq-visual img {
+    object-position: 50% 40%;
+  }
+
+  .inq-panel {
+    width: 56%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .inq-header,
+  .inq-progress,
+  .inq-main,
+  .inq-footer {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  .inq-header {
+    padding-top: 28px;
+  }
+
+  .inq-logo img {
+    width: 156px;
+  }
+
+  .inq-main {
+    padding-top: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .inq-screen {
+    width: min(520px, 100%);
+  }
+
+  .inq-screen[data-screen="intro"]:not([hidden]) {
+    align-self: stretch;
+    justify-content: center;
+  }
+
+  .inq-option {
+    min-height: 58px;
+  }
+}

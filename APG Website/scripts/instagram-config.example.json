@@ -1,0 +1,6 @@
+{
+  "igUserId": "YOUR_INSTAGRAM_BUSINESS_ACCOUNT_ID",
+  "accessToken": "YOUR_LONG_LIVED_PAGE_ACCESS_TOKEN",
+  "limit": 9,
+  "graphApiVersion": "v21.0"
+}

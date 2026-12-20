@@ -1,0 +1,10 @@
+---
+description: Never use em dashes in site copy or AI-written content
+alwaysApply: true
+---
+
+# No Em Dashes
+
+Never use em dashes (—) or HTML entities `&mdash;` / `&#8212;` in copy, UI text, meta, or generated content. Use commas, periods, colons, or rephrase instead. Do not substitute with en dashes or double hyphens for that purpose.
+
+Keep intentional CSS custom properties (`--token`), JS operators, and HTML comment delimiters alone.

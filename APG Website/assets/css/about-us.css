@@ -1,0 +1,750 @@
+/* About Us. Design A navy, off-white, charcoal. No teal. */
+
+body.is-design-a.about-page {
+  background: #faf9f6;
+  color: #262626;
+}
+
+.about {
+  flex: 1;
+}
+
+.about-eyebrow {
+  margin: 0 0 14px;
+  color: #142c40;
+  font-family: var(--da-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.about-eyebrow--light {
+  color: rgba(250, 249, 246, 0.72);
+}
+
+.about h1,
+.about h2,
+.about h3,
+.about-modal h2 {
+  font-family: var(--da-heading);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.about-hero {
+  background: #142c40;
+  color: #faf9f6;
+}
+
+.about-hero__copy {
+  width: min(1280px, calc(100% - 80px));
+  margin: 0 auto;
+  padding: 132px 0 56px;
+}
+
+.about-hero .about-eyebrow {
+  margin: 0 0 14px;
+  color: rgba(250, 249, 246, 0.72);
+  font-family: var(--da-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.about-hero h1 {
+  margin: 0;
+  max-width: none;
+  color: #faf9f6;
+  font-family: var(--da-heading);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 981px) {
+  .about-hero h1 {
+    white-space: nowrap;
+  }
+}
+
+.about-hero__lead {
+  margin: 16px 0 0;
+  max-width: 38rem;
+  color: rgba(250, 249, 246, 0.86);
+  font-family: var(--da-sans);
+  font-size: 1.06rem;
+  font-weight: 400;
+  line-height: 1.58;
+}
+
+.about-story {
+  background: #faf9f6;
+  padding: 96px 0;
+}
+
+.about-story__inner,
+.about-diff__inner,
+.about-team__inner,
+.about-brands__inner,
+.about-clients__inner,
+.about-impact__inner {
+  width: min(1280px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+.about-story__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(240px, 0.78fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.about-story h2 {
+  margin: 0 0 22px;
+  color: #142c40;
+  font-size: clamp(2.1rem, 3.4vw, 3.15rem);
+  line-height: 0.98;
+}
+
+.about-story__copy p:not(.about-eyebrow) {
+  margin: 0 0 16px;
+  max-width: 36rem;
+  color: #262626;
+  font-family: var(--da-sans);
+  font-size: 1.06rem;
+  line-height: 1.62;
+}
+
+.about-story__copy p:last-child {
+  margin-bottom: 0;
+}
+
+.about-story__media {
+  margin: 0;
+  overflow: hidden;
+  background: #142c40;
+  aspect-ratio: 1 / 1;
+}
+
+.about-story__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.about-impact {
+  background: #142c40;
+  color: #faf9f6;
+  padding: 52px 0 48px;
+}
+
+.about-impact h2 {
+  margin: 0 0 28px;
+  color: #faf9f6;
+  font-size: clamp(1.85rem, 2.8vw, 2.45rem);
+  line-height: 1;
+}
+
+.about-impact__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.about-impact__stats li {
+  padding-top: 16px;
+  border-top: 1px solid rgba(250, 249, 246, 0.16);
+}
+
+.about-impact__value {
+  display: block;
+  color: #faf9f6;
+  font-family: var(--da-heading);
+  font-size: clamp(2rem, 3vw, 2.7rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.about-impact__label {
+  display: block;
+  margin-top: 8px;
+  max-width: 16rem;
+  color: rgba(250, 249, 246, 0.82);
+  font-family: var(--da-sans);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.about-diff {
+  background: #ffffff;
+  padding: 96px 0;
+}
+
+.about-diff__intro {
+  margin-bottom: 40px;
+}
+
+.about-diff__intro h2 {
+  max-width: none;
+}
+
+.about-diff h2 {
+  margin: 0;
+  color: #142c40;
+  font-size: clamp(2.05rem, 3.3vw, 3.05rem);
+  line-height: 0.98;
+}
+
+.about-diff__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 36px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.about-diff__list li {
+  padding: 28px 0 0;
+  border-top: 1px solid rgba(20, 44, 64, 0.12);
+}
+
+.about-diff__icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  margin: 0 0 14px;
+  color: #142c40;
+}
+
+.about-diff__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.about-diff h3 {
+  margin: 0 0 10px;
+  color: #142c40;
+  font-size: 1.42rem;
+  line-height: 1.05;
+}
+
+.about-diff p {
+  margin: 0;
+  max-width: 34rem;
+  color: #262626;
+  font-family: var(--da-sans);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.about-team {
+  background: #faf9f6;
+  padding: 96px 0;
+}
+
+.about-team__intro {
+  max-width: 36rem;
+  margin-bottom: 40px;
+}
+
+.about-team h2 {
+  margin: 0 0 14px;
+  color: #142c40;
+  font-size: clamp(2.05rem, 3.3vw, 3.05rem);
+  line-height: 0.98;
+}
+
+.about-team__intro p:not(.about-eyebrow) {
+  margin: 0;
+  color: #262626;
+  font-family: var(--da-sans);
+  font-size: 1.06rem;
+  line-height: 1.58;
+}
+
+.about-team__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.about-person {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 100%;
+  padding: 16px 16px 18px;
+  background: #ffffff;
+  border: 1px solid rgba(20, 44, 64, 0.08);
+}
+
+.about-person__portrait,
+.about-modal__portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 14px;
+  overflow: hidden;
+  background: #142c40;
+}
+
+.about-person__portrait img,
+.about-modal__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.about-person h3 {
+  margin: 0;
+  color: #142c40;
+  font-size: 1.28rem;
+  line-height: 1.05;
+}
+
+.about-person__title {
+  margin: 8px 0 18px;
+  max-width: 100%;
+  color: #3d3d3d;
+  font-family: var(--da-sans);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.about-person__bio {
+  margin-top: auto;
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid rgba(20, 44, 64, 0.28);
+  background: transparent;
+  color: #142c40;
+  font-family: var(--da-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.about-person__bio:hover,
+.about-person__bio:focus-visible {
+  color: #142c40;
+  opacity: 0.72;
+}
+
+.about-person__bio:focus-visible {
+  outline: 2px solid #142c40;
+  outline-offset: 4px;
+}
+
+.about-brands.da-offer {
+  padding: 88px 0 92px;
+}
+
+.about-brands__inner {
+  display: block;
+}
+
+.about-brands__intro {
+  max-width: 38rem;
+  margin-bottom: 36px;
+}
+
+.about-brands h2 {
+  margin: 0 0 14px;
+  color: #faf9f6;
+  font-size: clamp(2.05rem, 3.3vw, 3.05rem);
+  line-height: 0.98;
+}
+
+.about-brands__intro p:not(.about-eyebrow) {
+  margin: 0;
+  color: rgba(250, 249, 246, 0.86);
+  font-family: var(--da-sans);
+  font-size: 1.06rem;
+  line-height: 1.58;
+}
+
+.about-clients {
+  background: #ffffff;
+  padding: 96px 0 88px;
+}
+
+.about-clients__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.about-clients h2 {
+  margin: 0 0 36px;
+  max-width: none;
+  color: #142c40;
+  font-size: clamp(2.05rem, 3.3vw, 3.05rem);
+  line-height: 0.98;
+}
+
+.about-clients__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 28px 48px;
+  list-style: none;
+  margin: 0 0 40px;
+  padding: 0;
+}
+
+.about-clients__logos img {
+  display: block;
+  width: auto;
+  height: 28px;
+  max-width: 160px;
+  object-fit: contain;
+  opacity: 0.78;
+  filter: grayscale(1);
+}
+
+.about-clients__logos .is-toyota {
+  height: 24px;
+}
+
+.about-clients__quote {
+  margin: 0;
+  padding: 36px 0 0;
+  border-top: 1px solid rgba(20, 44, 64, 0.1);
+  max-width: 42rem;
+  width: 100%;
+}
+
+.about-clients__quote p {
+  margin: 0;
+  color: #142c40;
+  font-family: var(--da-sans);
+  font-size: clamp(1.12rem, 1.6vw, 1.32rem);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+.about-clients__quote footer {
+  margin-top: 22px;
+}
+
+.about-clients__quote cite {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-style: normal;
+}
+
+.about-clients__name {
+  color: #142c40;
+  font-family: var(--da-sans);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.about-clients__org {
+  color: #3d3d3d;
+  font-family: var(--da-sans);
+  font-size: 0.94rem;
+}
+
+.about-close .da-close__media img {
+  object-position: center 44%;
+}
+
+.about-close .da-close__inner {
+  text-align: center;
+}
+
+.about-close h2 {
+  max-width: 16.5em;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about-modal[hidden] {
+  display: none;
+}
+
+.about-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.about-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 44, 64, 0.62);
+}
+
+.about-modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(540px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: 28px 28px 32px;
+  background: #faf9f6;
+  color: #262626;
+  box-shadow: 0 24px 56px rgba(20, 44, 64, 0.28);
+}
+
+.about-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: #142c40;
+  font-family: var(--da-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.about-modal__close:focus-visible {
+  outline: 2px solid #142c40;
+  outline-offset: 3px;
+}
+
+.about-modal__portrait {
+  width: 112px;
+  margin: 12px 0 18px;
+}
+
+.about-modal h2 {
+  margin: 0;
+  color: #142c40;
+  font-size: 1.85rem;
+  line-height: 1.05;
+}
+
+.about-modal__title {
+  margin: 8px 0 16px;
+  color: #3d3d3d;
+  font-family: var(--da-sans);
+  font-size: 0.98rem;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.about-modal__bio p {
+  margin: 0 0 14px;
+  color: #262626;
+  font-family: var(--da-sans);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.about-modal__bio p:last-child {
+  margin-bottom: 0;
+}
+
+.about-modal__linkedin {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 0 0 3px;
+  border-bottom: 1px solid rgba(20, 44, 64, 0.28);
+  color: #142c40;
+  font-family: var(--da-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.about-modal__linkedin[hidden] {
+  display: none;
+}
+
+.about-modal__linkedin:hover,
+.about-modal__linkedin:focus-visible {
+  opacity: 0.72;
+}
+
+.about-modal__linkedin:focus-visible {
+  outline: 2px solid #142c40;
+  outline-offset: 4px;
+}
+
+body.about-modal-open {
+  overflow: hidden;
+}
+
+@media (max-width: 980px) {
+  .about-hero__copy,
+  .about-story__inner,
+  .about-diff__inner,
+  .about-team__inner,
+  .about-brands__inner,
+  .about-clients__inner,
+  .about-impact__inner {
+    width: min(1280px, calc(100% - 40px));
+  }
+
+  .about-hero__copy {
+    padding: 112px 0 44px;
+  }
+
+  .about-story,
+  .about-diff,
+  .about-team,
+  .about-clients {
+    padding: 72px 0;
+  }
+
+  .about-story__inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-story__media {
+    width: min(420px, 100%);
+    margin: 0 auto;
+  }
+
+  .about-impact__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-impact__label {
+    max-width: none;
+  }
+
+  .about-team__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-hero__copy,
+  .about-story__inner,
+  .about-diff__inner,
+  .about-team__inner,
+  .about-brands__inner,
+  .about-clients__inner,
+  .about-impact__inner {
+    width: min(1280px, calc(100% - 32px));
+  }
+
+  .about-hero__copy {
+    padding: 104px 0 36px;
+  }
+
+  .about-hero h1 {
+    max-width: none;
+    font-size: 2.15rem;
+  }
+
+  .about-hero__lead {
+    font-size: 1.02rem;
+  }
+
+  .about-story,
+  .about-diff,
+  .about-team,
+  .about-clients {
+    padding: 56px 0;
+  }
+
+  .about-close .da-close__media img {
+    object-position: center 42%;
+  }
+
+  .about-diff__list {
+    grid-template-columns: 1fr;
+  }
+
+  .about-impact__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
+  }
+
+  .about-impact__value {
+    font-size: 1.85rem;
+  }
+
+  .about-impact__label {
+    font-size: 0.86rem;
+  }
+
+  .about-clients h2 {
+    font-size: 1.92rem;
+  }
+
+  .about-team__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .about-person {
+    padding: 10px 10px 14px;
+  }
+
+  .about-person h3 {
+    font-size: 1.05rem;
+  }
+
+  .about-person__title {
+    margin-bottom: 12px;
+    font-size: 0.86rem;
+  }
+
+  .about-brands.da-offer {
+    padding: 56px 0 60px;
+  }
+
+  .about-clients__logos {
+    gap: 22px 28px;
+  }
+
+  .about-modal {
+    padding: 16px;
+    align-items: flex-end;
+  }
+
+  .about-modal__dialog {
+    width: 100%;
+    max-height: calc(100vh - 32px);
+  }
+}
+
+@media (min-width: 981px) {
+  .about-diff__intro h2 {
+    white-space: nowrap;
+  }
+}
