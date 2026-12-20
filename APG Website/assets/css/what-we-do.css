@@ -511,7 +511,7 @@ body.is-design-a.wwd-page {
 
   .wwd-hero h1 {
     max-width: none;
-    font-size: 2.15rem;
+    font-size: 2.55rem;
   }
 
   .wwd-hero__lead {
@@ -525,8 +525,9 @@ body.is-design-a.wwd-page {
   .wwd-offerings h2,
   .wwd-capabilities h2,
   .wwd-approach h2,
-  .wwd-featured h2 {
-    font-size: 2.05rem;
+  .wwd-featured h2,
+  .wwd-close h2 {
+    font-size: 2.42rem;
   }
 
   .wwd-capabilities__list,

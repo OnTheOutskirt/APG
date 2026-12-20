@@ -850,7 +850,25 @@ body.is-design-a .site-nav.is-mobile-open .brand-card + .brand-card {
 
   .da-trust__logos {
     justify-content: flex-start;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .da-trust__logos li {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .da-trust__logos img {
+    height: 16px;
+    max-width: 100%;
+  }
+
+  .da-trust__logos .is-toyota {
+    height: 15px;
   }
 
   .da-experiences {
@@ -864,8 +882,8 @@ body.is-design-a .site-nav.is-mobile-open .brand-card + .brand-card {
   }
 
   .da-experiences__intro h2 {
-    max-width: 12ch;
-    font-size: clamp(1.95rem, 4.8vw, 2.4rem);
+    max-width: none;
+    font-size: clamp(2.2rem, 5.4vw, 2.7rem);
   }
 
   .da-experiences__arrow--prev {
@@ -920,7 +938,7 @@ body.is-design-a .site-nav.is-mobile-open .brand-card + .brand-card {
   }
 
   .da-hero h1 {
-    font-size: 2.2rem;
+    font-size: 2.62rem;
     max-width: none;
   }
 
@@ -941,7 +959,7 @@ body.is-design-a .site-nav.is-mobile-open .brand-card + .brand-card {
   }
 
   .da-experiences__intro h2 {
-    font-size: 1.95rem;
+    font-size: 2.55rem;
   }
 
   .da-experiences__track > li {
@@ -1281,7 +1299,7 @@ body.is-design-a .site-nav.is-mobile-open .brand-card + .brand-card {
   }
 
   .da-diff__intro h2 {
-    font-size: 2rem;
+    font-size: 2.42rem;
   }
 
   .da-diff__intro p:not(.da-diff__eyebrow) {
@@ -1603,7 +1621,7 @@ body.is-design-a .site-nav.is-mobile-open .brand-card + .brand-card {
   }
 
   .da-instagram h2 {
-    font-size: 2.05rem;
+    font-size: 2.42rem;
   }
 
   .da-instagram__follow {
@@ -1744,7 +1762,7 @@ body.is-design-a .site-nav.is-mobile-open .brand-card + .brand-card {
   }
 
   .da-close h2 {
-    font-size: 2.15rem;
+    font-size: 2.55rem;
   }
 
   .da-close p {

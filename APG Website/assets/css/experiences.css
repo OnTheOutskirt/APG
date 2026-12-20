@@ -289,9 +289,10 @@ body.is-design-a.exp-hub {
     padding: 104px 0 36px;
   }
 
-  .exp-intro h1 {
+  .exp-intro h1,
+  .exp-close h2 {
     max-width: none;
-    font-size: 2.15rem;
+    font-size: 2.55rem;
   }
 
   .exp-intro__lead {

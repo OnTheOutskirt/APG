@@ -667,7 +667,7 @@ body.about-modal-open {
 
   .about-hero h1 {
     max-width: none;
-    font-size: 2.15rem;
+    font-size: 2.55rem;
   }
 
   .about-hero__lead {
@@ -702,8 +702,39 @@ body.about-modal-open {
     font-size: 0.86rem;
   }
 
-  .about-clients h2 {
-    font-size: 1.92rem;
+  .about-story h2,
+  .about-diff h2,
+  .about-team h2,
+  .about-brands h2,
+  .about-clients h2,
+  .about-close h2 {
+    font-size: 2.42rem;
+  }
+
+  .about-impact h2 {
+    font-size: 2.2rem;
+  }
+
+  .about-clients__logos {
+    flex-wrap: nowrap;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .about-clients__logos li {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .about-clients__logos img {
+    height: 18px;
+    max-width: 100%;
+  }
+
+  .about-clients__logos .is-toyota {
+    height: 16px;
   }
 
   .about-team__list {
