@@ -100,6 +100,7 @@
           <li><a href="${withRoot("/what-we-do/")}">What We Do</a></li>
           <li><a href="${withRoot("/about-us/")}">About Us</a></li>
           <li><a href="${withRoot("/careers/")}">Careers</a></li>
+          <li><a href="${withRoot("/contact/")}">Contact Us</a></li>
         </ul>
       </div>
       <div class="da-footer__col">
@@ -116,13 +117,11 @@
           <li><a href="${withRoot("/trip-cost-calculator/")}">Travel Budget Calculator</a></li>
         </ul>
       </div>
-      <div class="da-footer__col">
-        <p class="da-footer__heading">Let's Connect</p>
-        <ul class="da-footer__list">
-          <li><a href="${withRoot("/create-an-experience/")}">Let's Create an Experience</a></li>
-          <li><a href="${withRoot("/contact/")}">Contact Us</a></li>
-          <li><a class="da-footer__phone" href="tel:+12814198535">281-419-8535</a></li>
-        </ul>
+      <div class="da-footer__col da-footer__col--cta">
+        <p class="da-footer__heading">Let's Create Something</p>
+        <p class="da-footer__cta-lead">Your next great experience starts here.</p>
+        <a class="da-footer__cta" href="${withRoot("/create-an-experience/")}">Let's Talk <span aria-hidden="true">↗</span></a>
+        <a class="da-footer__phone" href="tel:+12814198535">281-419-8535</a>
       </div>
     </nav>
   </div>
