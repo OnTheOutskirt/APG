@@ -174,12 +174,21 @@ body.is-inquiry {
 }
 
 .inq-lead,
-.inq-note {
+.inq-note,
+.inq-brand-note {
   margin: 0 0 22px;
   max-width: 34rem;
   color: var(--inq-copy);
   font-size: 1.05rem;
   line-height: 1.55;
+}
+
+.inq-brand-note {
+  margin-top: -10px;
+  margin-bottom: 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #142c40;
 }
 
 .inq-note {

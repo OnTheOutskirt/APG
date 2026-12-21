@@ -1,0 +1,815 @@
+/* MAA and AGT brand extensions under Design A. APG nav/footer unchanged. */
+
+body.is-design-a.brand-maa-page,
+body.is-design-a.brand-agt-page {
+  background: #faf9f6;
+  color: #262626;
+}
+
+.brand-page {
+  flex: 1;
+}
+
+.brand-shell {
+  width: min(1280px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+.brand-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  color: #faf9f6;
+  overflow: hidden;
+  background: #142c40;
+}
+
+.brand-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.brand-maa-page .brand-hero__media {
+  background: #142c40 url("../img/amalfi-coast-group.png") center / cover no-repeat;
+}
+
+.brand-agt-page .brand-hero__media {
+  background: #142c40 url("../img/brands/agt/track-celebrate.jpg") center / cover no-repeat;
+}
+
+.brand-hero__media video,
+.brand-hero__media img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.brand-hero__video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.brand-hero__video.is-ready {
+  opacity: 1;
+}
+
+.brand-hero__fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.brand-maa-page .brand-hero__media .brand-hero__fallback {
+  object-position: center 40%;
+}
+
+.brand-agt-page .brand-hero__media .brand-hero__fallback {
+  object-position: center 42%;
+}
+
+.brand-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.brand-maa-page .brand-hero__shade {
+  background:
+    linear-gradient(180deg, rgba(20, 44, 64, 0.42) 0%, rgba(20, 44, 64, 0.1) 20%, transparent 38%),
+    linear-gradient(90deg, rgba(20, 44, 64, 0.38) 0%, rgba(20, 44, 64, 0.14) 36%, transparent 58%),
+    linear-gradient(180deg, transparent 42%, rgba(20, 44, 64, 0.35) 72%, rgba(20, 44, 64, 0.78) 100%);
+}
+
+.brand-agt-page .brand-hero__shade {
+  background:
+    linear-gradient(180deg, rgba(20, 44, 64, 0.4) 0%, rgba(20, 44, 64, 0.08) 18%, transparent 34%),
+    linear-gradient(90deg, rgba(20, 44, 64, 0.36) 0%, rgba(155, 28, 48, 0.22) 40%, transparent 58%),
+    linear-gradient(180deg, transparent 50%, rgba(10, 16, 28, 0.45) 78%, rgba(10, 16, 28, 0.82) 100%);
+}
+
+.brand-hero__inner {
+  position: relative;
+  z-index: 3;
+  width: min(1280px, calc(100% - 80px));
+  margin: 0 auto;
+  padding: 72px 0 24px;
+}
+
+.brand-hero__logo {
+  display: block;
+  width: auto;
+  max-width: min(520px, 92vw);
+  height: auto;
+  max-height: 72px;
+  object-fit: contain;
+  margin: 0 0 28px;
+}
+
+.brand-hero__logo--agt {
+  max-height: 84px;
+}
+
+.brand-hero h1 {
+  margin: 0;
+  max-width: none;
+  font-family: var(--da-heading);
+  font-weight: 400;
+  font-size: clamp(2.35rem, 4.8vw, 3.75rem);
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 18px rgba(20, 44, 64, 0.5);
+}
+
+.brand-hero__title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.brand-agt-page .brand-hero h1 {
+  white-space: nowrap;
+}
+
+.brand-hero__break--agt-mobile {
+  display: none;
+}
+
+.brand-hero__lead {
+  margin: 18px 0 0;
+  max-width: 36rem;
+  font-family: var(--da-sans);
+  font-size: 1.08rem;
+  line-height: 1.58;
+  color: rgba(250, 249, 246, 0.92);
+  text-shadow: 0 1px 12px rgba(20, 44, 64, 0.4);
+}
+
+.brand-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.brand-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 26px;
+  border: 1px solid transparent;
+  font-family: var(--da-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.brand-cta--primary {
+  background: #faf9f6;
+  color: #142c40;
+}
+
+.brand-cta--primary:hover,
+.brand-cta--primary:focus-visible {
+  background: #ffffff;
+  color: #142c40;
+}
+
+.brand-maa-page .brand-cta--gold {
+  background: #c4a035;
+  color: #142c40;
+  border-color: #c4a035;
+}
+
+.brand-maa-page .brand-cta--gold:hover,
+.brand-maa-page .brand-cta--gold:focus-visible {
+  background: #d4b04a;
+}
+
+.brand-agt-page .brand-cta--primary {
+  background: #b91c1c;
+  color: #ffffff;
+  border-color: #b91c1c;
+}
+
+.brand-agt-page .brand-cta--primary:hover,
+.brand-agt-page .brand-cta--primary:focus-visible {
+  background: #991b1b;
+}
+
+.brand-agt-page .brand-cta--ghost {
+  background: transparent;
+  color: #faf9f6;
+  border-color: rgba(250, 249, 246, 0.55);
+}
+
+.brand-agt-page .brand-cta--ghost:hover,
+.brand-agt-page .brand-cta--ghost:focus-visible {
+  border-color: #faf9f6;
+  background: rgba(250, 249, 246, 0.08);
+}
+
+.brand-cta:focus-visible {
+  outline: 2px solid #faf9f6;
+  outline-offset: 3px;
+}
+
+.brand-section {
+  padding: 88px 0;
+}
+
+.brand-section--tight {
+  padding: 64px 0;
+}
+
+.brand-section--navy {
+  background: #142c40;
+  color: #faf9f6;
+}
+
+.brand-section--white {
+  background: #ffffff;
+}
+
+.brand-section__intro {
+  max-width: 40rem;
+  margin-bottom: 40px;
+}
+
+.brand-section__eyebrow {
+  margin: 0 0 12px;
+  font-family: var(--da-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6a6a6a;
+}
+
+.brand-section--navy .brand-section__eyebrow {
+  color: rgba(250, 249, 246, 0.72);
+}
+
+.brand-maa-page .brand-section__eyebrow--accent {
+  color: #c4a035;
+}
+
+.brand-agt-page .brand-section__eyebrow--accent {
+  color: #f87171;
+}
+
+.brand-section h2 {
+  margin: 0;
+  font-family: var(--da-heading);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 3vw, 2.65rem);
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #142c40;
+}
+
+.brand-section--navy h2 {
+  color: #faf9f6;
+}
+
+.brand-section__lead {
+  margin: 14px 0 0;
+  font-family: var(--da-sans);
+  font-size: 1.02rem;
+  line-height: 1.58;
+  color: #3d3d3d;
+}
+
+.brand-section--navy .brand-section__lead {
+  color: rgba(250, 249, 246, 0.86);
+}
+
+.brand-exp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 22px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.brand-exp-empty {
+  margin: 0;
+  padding: 28px 0 8px;
+  max-width: 36rem;
+  font-family: var(--da-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #3d3d3d;
+}
+
+.brand-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.brand-pillar {
+  padding: 28px 26px 30px;
+  background: #ffffff;
+  border: 1px solid #e8e4dc;
+}
+
+.brand-section--navy .brand-pillar {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(250, 249, 246, 0.14);
+}
+
+.brand-pillar__icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin: 0 0 16px;
+  color: #142c40;
+}
+
+.brand-pillar__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.brand-maa-page .brand-pillar__icon-accent {
+  stroke: #c4a035;
+}
+
+.brand-section--navy .brand-pillar__icon {
+  color: #faf9f6;
+}
+
+.brand-maa-page .brand-section--navy .brand-pillar__icon-accent {
+  stroke: #c4a035;
+}
+
+.brand-pillar h3 {
+  margin: 0 0 10px;
+  font-family: var(--da-heading);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #142c40;
+}
+
+.brand-section--navy .brand-pillar h3 {
+  color: #faf9f6;
+}
+
+.brand-pillar p {
+  margin: 0;
+  font-family: var(--da-sans);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #3d3d3d;
+}
+
+.brand-section--navy .brand-pillar p {
+  color: rgba(250, 249, 246, 0.86);
+}
+
+.brand-pillar__note {
+  margin: 36px 0 0;
+  font-family: var(--da-sans);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #6a6a6a;
+  font-style: italic;
+}
+
+.brand-impact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.brand-impact__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.brand-impact__copy h2 {
+  margin-bottom: 16px;
+}
+
+.brand-impact__list {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.brand-impact__list li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 10px;
+  font-family: var(--da-sans);
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: #262626;
+}
+
+.brand-impact__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c4a035;
+}
+
+.brand-sport-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.brand-sport-tile {
+  position: relative;
+  min-height: 280px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.brand-sport-tile__media {
+  position: absolute;
+  inset: 0;
+}
+
+.brand-sport-tile__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease;
+}
+
+.brand-sport-tile__media img.brand-sport-tile__img--fifa {
+  object-position: center 78%;
+}
+
+.brand-sport-tile__media img.brand-sport-tile__img--cfb {
+  object-position: center 58%;
+}
+
+.brand-sport-tile:hover .brand-sport-tile__media img,
+.brand-sport-tile:focus-within .brand-sport-tile__media img {
+  transform: scale(1.05);
+}
+
+.brand-sport-tile__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(20, 44, 64, 0.88) 100%);
+}
+
+.brand-sport-tile--placeholder {
+  background: #142c40;
+}
+
+.brand-sport-tile--placeholder .brand-sport-tile__shade {
+  background: linear-gradient(180deg, rgba(20, 44, 64, 0.2) 0%, rgba(20, 44, 64, 0.92) 100%);
+}
+
+.brand-sport-tile__label {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 20px 18px;
+  font-family: var(--da-heading);
+  font-size: 1.2rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #faf9f6;
+  line-height: 1.15;
+}
+
+.brand-sport-tile__hint {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--da-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(250, 249, 246, 0.72);
+}
+
+.brand-sport-disclaimer {
+  margin: 22px 0 0;
+  max-width: 46rem;
+  font-family: var(--da-sans);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #6a6a6a;
+}
+
+.brand-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 36px;
+}
+
+.brand-service h3 {
+  margin: 0 0 8px;
+  font-family: var(--da-heading);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #142c40;
+}
+
+.brand-service p {
+  margin: 0;
+  font-family: var(--da-sans);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #3d3d3d;
+}
+
+.brand-audience {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.brand-audience__card {
+  padding: 26px 24px;
+  background: #142c40;
+  color: #faf9f6;
+}
+
+.brand-audience__card h3 {
+  margin: 0 0 10px;
+  font-family: var(--da-heading);
+  font-size: 1.28rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.brand-audience__card p {
+  margin: 0;
+  font-family: var(--da-sans);
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: rgba(250, 249, 246, 0.88);
+}
+
+.brand-close {
+  position: relative;
+  padding: 96px 0;
+  text-align: center;
+  color: #faf9f6;
+  overflow: hidden;
+}
+
+.brand-maa-page .brand-close {
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: min(62vh, 620px);
+  padding: 112px 0 120px;
+  background: #142c40;
+}
+
+.brand-maa-page .brand-close__media,
+.brand-maa-page .brand-close__wash {
+  position: absolute;
+  inset: 0;
+}
+
+.brand-maa-page .brand-close__media {
+  z-index: 0;
+}
+
+.brand-maa-page .brand-close__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.brand-maa-page .brand-close__wash {
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(20, 44, 64, 0.38) 0%, rgba(20, 44, 64, 0.52) 48%, rgba(20, 44, 64, 0.68) 100%),
+    radial-gradient(ellipse 64% 60% at 50% 48%, rgba(20, 44, 64, 0.34), transparent 72%);
+}
+
+.brand-maa-page .brand-close h2 {
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.brand-maa-page .brand-close p {
+  color: rgba(250, 249, 246, 0.96);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+
+.brand-maa-page .brand-close .brand-cta--gold {
+  margin-top: 28px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+.brand-agt-page .brand-close {
+  background: linear-gradient(160deg, #142c40 0%, #7f1d1d 100%);
+}
+
+.brand-close__inner {
+  position: relative;
+  z-index: 2;
+  width: min(720px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+.brand-close h2 {
+  margin: 0;
+  font-family: var(--da-heading);
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.brand-close p {
+  margin: 16px auto 28px;
+  max-width: 32rem;
+  font-family: var(--da-sans);
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: rgba(250, 249, 246, 0.88);
+}
+
+.brand-trust {
+  padding: 72px 0 88px;
+  background: #faf9f6;
+}
+
+.brand-trust__logos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px 48px;
+  align-items: center;
+  margin-top: 32px;
+}
+
+.brand-trust__logos img {
+  height: 32px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.8;
+}
+
+@media (max-width: 980px) {
+  .brand-shell,
+  .brand-hero__inner {
+    width: min(1280px, calc(100% - 40px));
+  }
+
+  .brand-hero__inner {
+    padding: 88px 0 24px;
+  }
+
+  .brand-exp-grid,
+  .brand-pillars,
+  .brand-audience {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-sport-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brand-impact,
+  .brand-services {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-hero h1 {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-hero__media video {
+    object-position: center 38%;
+  }
+
+  .brand-maa-page .brand-hero__media .brand-hero__fallback {
+    object-position: top center;
+  }
+
+  .brand-agt-page .brand-hero__media .brand-hero__fallback {
+    object-position: top center;
+  }
+
+  .brand-maa-page .brand-hero__shade {
+    background:
+      linear-gradient(180deg, rgba(20, 44, 64, 0.32) 0%, transparent 24%, rgba(20, 44, 64, 0.2) 50%, rgba(20, 44, 64, 0.28) 100%),
+      linear-gradient(90deg, rgba(20, 44, 64, 0.3) 0%, rgba(20, 44, 64, 0.12) 44%, transparent 72%);
+  }
+
+  .brand-agt-page .brand-hero__shade {
+    background:
+      linear-gradient(180deg, rgba(20, 44, 64, 0.3) 0%, transparent 22%, rgba(155, 28, 48, 0.15) 48%, rgba(10, 16, 28, 0.26) 100%),
+      linear-gradient(90deg, rgba(20, 44, 64, 0.28) 0%, rgba(20, 44, 64, 0.1) 42%, transparent 70%);
+  }
+
+  .brand-hero__inner {
+    width: min(1280px, calc(100% - 32px));
+    padding: 96px 0 24px;
+  }
+
+  .brand-maa-page .brand-hero h1 {
+    font-size: clamp(1.95rem, 8.4vw, 2.85rem);
+  }
+
+  .brand-agt-page .brand-hero h1 {
+    font-size: clamp(2rem, 8.6vw, 2.85rem);
+    white-space: normal;
+  }
+
+  .brand-hero__break--agt-mobile {
+    display: block;
+  }
+
+  .brand-hero__logo {
+    max-height: 56px;
+    margin-bottom: 22px;
+  }
+
+  .brand-hero__logo--agt {
+    max-height: 64px;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-sport-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-section {
+    padding: 64px 0;
+  }
+}
+
+@media (max-width: 980px) {
+  .brand-maa-page .brand-close {
+    min-height: min(56vh, 540px);
+    padding: 88px 0 96px;
+  }
+
+  .brand-maa-page .brand-close__inner {
+    width: min(720px, calc(100% - 40px));
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-maa-page .brand-close {
+    min-height: 0;
+    padding: 80px 0 84px;
+  }
+
+  .brand-maa-page .brand-close__media img {
+    object-position: center 40%;
+  }
+
+  .brand-maa-page .brand-close__inner {
+    width: min(720px, calc(100% - 32px));
+  }
+}

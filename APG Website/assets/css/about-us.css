@@ -232,7 +232,14 @@ body.is-design-a.about-page {
   height: 20px;
 }
 
-.about-impact__logos .is-mark {
+.about-impact__logos .is-client {
+  height: 28px;
+  max-width: 120px;
+  opacity: 0.92;
+  filter: brightness(0) invert(1);
+}
+
+.about-impact__logos .is-client--seal {
   height: 44px;
   max-width: 56px;
   padding: 4px;
@@ -241,6 +248,16 @@ body.is-design-a.about-page {
   opacity: 1;
   filter: none;
   box-sizing: content-box;
+}
+
+.about-impact__logos .is-client--stacked {
+  height: 36px;
+  max-width: 72px;
+}
+
+.about-impact__logos .is-client--wide {
+  height: 22px;
+  max-width: 140px;
 }
 
 .about-diff {
@@ -846,17 +863,24 @@ body.about-modal-open {
     height: 15px;
   }
 
-  .about-impact__logos .is-mark {
+  .about-impact__logos .is-client {
+    height: 24px;
+    max-width: 100px;
+  }
+
+  .about-impact__logos .is-client--seal {
     height: 38px;
     max-width: 48px;
   }
 
-  .about-clients__logo img {
-    height: 22px;
+  .about-impact__logos .is-client--stacked {
+    height: 32px;
+    max-width: 64px;
   }
 
-  .about-clients__logo .is-toyota {
-    height: 20px;
+  .about-impact__logos .is-client--wide {
+    height: 18px;
+    max-width: 120px;
   }
 
   .about-team__list {
@@ -879,6 +903,24 @@ body.about-modal-open {
 
   .about-brands.da-offer {
     padding: 56px 0 60px;
+  }
+
+  .about-brands .da-offer__brand-list {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .about-brands a.da-offer__brand {
+    padding: 14px 10px 12px;
+  }
+
+  .about-brands .da-offer__brand img {
+    height: 38px;
+  }
+
+  .about-brands .da-offer__brand p {
+    font-size: 0.82rem;
+    line-height: 1.4;
   }
 
   .about-modal {

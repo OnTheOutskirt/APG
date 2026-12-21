@@ -1312,8 +1312,8 @@ body.is-design-a .site-nav.is-mobile-open .brand-card + .brand-card {
   }
 
   .da-offer__brand-list {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
   }
 
   .da-diff__link {

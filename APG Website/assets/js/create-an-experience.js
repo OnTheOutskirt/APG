@@ -14,10 +14,25 @@
 
   var state = loadState();
 
+  var BRAND_LABELS = {
+    maa: "Media Ascent Associates",
+    agt: "Away Games Travel",
+    apg: "Ascent Performance Group"
+  };
+
+  function readBrandParam() {
+    try {
+      var brand = new URLSearchParams(window.location.search).get("brand");
+      if (brand === "maa" || brand === "agt") return brand;
+    } catch (err) {}
+    return "";
+  }
+
   function defaultState() {
     return {
       screen: "intro",
       submitted: false,
+      originBrand: readBrandParam(),
       answers: {
         intent: "",
         groupSize: "",
@@ -27,7 +42,8 @@
         company: "",
         email: "",
         phone: "",
-        details: ""
+        details: "",
+        originBrand: readBrandParam()
       }
     };
   }
@@ -41,6 +57,11 @@
       next.screen = parsed.screen || "intro";
       next.submitted = !!parsed.submitted;
       next.answers = Object.assign(next.answers, parsed.answers || {});
+      if (!next.originBrand && parsed.originBrand) next.originBrand = parsed.originBrand;
+      if (!next.answers.originBrand && next.originBrand) next.answers.originBrand = next.originBrand;
+      if (!next.originBrand && next.answers.originBrand) next.originBrand = next.answers.originBrand;
+      if (!next.originBrand) next.originBrand = readBrandParam();
+      if (next.originBrand && !next.answers.originBrand) next.answers.originBrand = next.originBrand;
       if (next.submitted) next.screen = "done";
       return next;
     } catch (err) {
@@ -77,6 +98,33 @@
       var value = button.getAttribute("data-value");
       button.classList.toggle("is-selected", state.answers[field] === value);
     });
+  }
+
+  function brandPrefillDetails() {
+    var brand = state.originBrand || state.answers.originBrand || "";
+    if (!brand || !BRAND_LABELS[brand]) return "";
+    return "Referred from " + BRAND_LABELS[brand] + " website.";
+  }
+
+  function applyBrandContext() {
+    var brand = state.originBrand || readBrandParam();
+    if (!brand || !BRAND_LABELS[brand]) return;
+    state.originBrand = brand;
+    state.answers.originBrand = brand;
+    var intro = document.querySelector('[data-screen="intro"]');
+    if (intro && !intro.querySelector(".inq-brand-note")) {
+      var note = document.createElement("p");
+      note.className = "inq-brand-note";
+      note.textContent = "You are planning with " + BRAND_LABELS[brand] + ".";
+      var lead = intro.querySelector(".inq-lead");
+      if (lead && lead.parentNode) lead.parentNode.insertBefore(note, lead.nextSibling);
+    }
+    var prefill = brandPrefillDetails();
+    if (prefill && !state.answers.details) {
+      state.answers.details = prefill;
+      if (form && form.details) form.details.value = prefill;
+    }
+    saveState();
   }
 
   function fillForm() {
@@ -282,5 +330,6 @@
   });
 
   fillForm();
+  applyBrandContext();
   showScreen(state.submitted ? "done" : state.screen, false);
 })();
