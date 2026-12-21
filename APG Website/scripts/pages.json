@@ -352,6 +352,14 @@
         "heading": "Meet Our Team"
     },
     {
+        "path": "/privacy-policy/",
+        "file": "privacy-policy/index.html",
+        "root": "../",
+        "title": "Privacy Policy | Ascent Performance Group",
+        "description": "How Ascent Performance Group collects, uses, and protects personal information when you visit our website or contact our team.",
+        "heading": "Privacy Policy"
+    },
+    {
         "path": "/plan-a-program/",
         "file": "plan-a-program/index.html",
         "root": "../",
