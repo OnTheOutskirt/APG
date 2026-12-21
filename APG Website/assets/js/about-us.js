@@ -12,6 +12,7 @@
   const closeBtn = modal.querySelector("[data-bio-close]");
   const openers = Array.from(document.querySelectorAll("[data-bio-open]"));
   let lastFocus = null;
+  let photoToken = 0;
 
   const focusableSelector =
     'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -20,6 +21,58 @@
     return Array.from(dialog.querySelectorAll(focusableSelector)).filter(
       (el) => !el.hasAttribute("disabled") && el.offsetParent !== null
     );
+  }
+
+  function setPhoto(src, alt) {
+    const nextSrc = src || "";
+    const token = ++photoToken;
+
+    photoEl.alt = alt || "";
+    photoEl.classList.add("is-loading");
+
+    const reveal = () => {
+      if (token !== photoToken) return;
+      photoEl.classList.remove("is-loading");
+    };
+
+    const showWhenReady = () => {
+      if (token !== photoToken) return;
+
+      if (typeof photoEl.decode === "function") {
+        photoEl
+          .decode()
+          .catch(() => {})
+          .finally(reveal);
+        return;
+      }
+
+      reveal();
+    };
+
+    if (photoEl.getAttribute("src") === nextSrc && photoEl.complete && photoEl.naturalWidth > 0) {
+      showWhenReady();
+      return;
+    }
+
+    const onLoad = () => {
+      photoEl.removeEventListener("load", onLoad);
+      photoEl.removeEventListener("error", onError);
+      showWhenReady();
+    };
+
+    const onError = () => {
+      photoEl.removeEventListener("load", onLoad);
+      photoEl.removeEventListener("error", onError);
+      reveal();
+    };
+
+    photoEl.addEventListener("load", onLoad);
+    photoEl.addEventListener("error", onError);
+    photoEl.src = nextSrc;
+
+    if (photoEl.complete && photoEl.naturalWidth > 0) {
+      onLoad();
+    }
   }
 
   function openModal(trigger) {
@@ -47,8 +100,7 @@
       linkedinEl.removeAttribute("href");
     }
 
-    photoEl.src = trigger.dataset.bioPhoto || "";
-    photoEl.alt = trigger.dataset.bioName || "";
+    setPhoto(trigger.dataset.bioPhoto || "", trigger.dataset.bioName || "");
     dialog.scrollTop = 0;
     if (content) content.scrollTop = 0;
     modal.hidden = false;
