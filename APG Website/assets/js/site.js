@@ -133,7 +133,7 @@
         <span class="da-footer__dot" aria-hidden="true">·</span>
         <a class="da-footer__privacy" href="${withRoot("/privacy-policy/")}">Privacy Policy</a>
       </div>
-      <p class="da-footer__credit">Website Built by <a href="http://www.ontheoutskirt.com/" target="_blank" rel="noopener noreferrer">On The Outskirt Marketing Co.</a></p>
+      <p class="da-footer__credit">Website by <a href="http://www.ontheoutskirt.com/" target="_blank" rel="noopener noreferrer">On The Outskirt Marketing Co.</a></p>
     </div>
   </div>
 </footer>`;
@@ -197,7 +197,7 @@
   <div class="site-footer__bottom">
     <div class="site-footer__bottom-inner">
       <p class="footer-copy">© ${new Date().getFullYear()} Ascent Performance Group. All rights reserved.</p>
-      <p class="footer-credit">Website Built by <a href="http://www.ontheoutskirt.com/" target="_blank" rel="noopener noreferrer">On The Outskirt Marketing Co.</a></p>
+      <p class="footer-credit">Website by <a href="http://www.ontheoutskirt.com/" target="_blank" rel="noopener noreferrer">On The Outskirt Marketing Co.</a></p>
     </div>
   </div>
 </footer>`;
