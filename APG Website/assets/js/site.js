@@ -120,7 +120,7 @@
       <div class="da-footer__col da-footer__col--cta">
         <p class="da-footer__heading">Let's Create Something</p>
         <p class="da-footer__cta-lead">Your next great experience starts here.</p>
-        <a class="da-footer__cta" href="${withRoot("/create-an-experience/")}">Let's Talk <span aria-hidden="true">↗</span></a>
+        <a class="da-footer__cta" href="${withRoot("/create-an-experience/")}">Let's Talk</a>
         <a class="da-footer__phone" href="tel:+12814198535">281-419-8535</a>
       </div>
     </nav>
