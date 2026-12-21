@@ -582,6 +582,12 @@ body.is-design-a.about-page {
   height: 100%;
   object-fit: cover;
   object-position: center 18%;
+  opacity: 1;
+  transition: opacity 0.18s ease;
+}
+
+.about-modal__portrait img.is-loading {
+  opacity: 0;
 }
 
 .about-modal__content {
