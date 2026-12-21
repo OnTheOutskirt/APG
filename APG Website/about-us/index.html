@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="../assets/css/site.css?v=20261219design5">
   <link rel="stylesheet" href="../assets/css/design-a.css?v=20261221footer1">
   <link rel="stylesheet" href="../assets/css/design-a-offer.css?v=20261220offer2">
-  <link rel="stylesheet" href="../assets/css/about-us.css?v=20261220mobile1">
+  <link rel="stylesheet" href="../assets/css/about-us.css?v=20261221bio1">
 </head>
 <body class="is-design-a about-page" data-root="../">
   <div id="site-header"></div>
@@ -392,19 +392,26 @@
       aria-describedby="about-bio-text"
       tabindex="-1"
     >
-      <button class="about-modal__close" type="button" data-bio-close>Close</button>
-      <div class="about-modal__portrait">
-        <img id="about-bio-photo" src="../assets/img/team/scott-andrews.jpg" alt="" width="1024" height="1024">
+      <button class="about-modal__close" type="button" data-bio-close aria-label="Close bio">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <div class="about-modal__layout">
+        <div class="about-modal__portrait">
+          <img id="about-bio-photo" src="../assets/img/team/scott-andrews.jpg" alt="" width="1024" height="1024">
+        </div>
+        <div class="about-modal__content">
+          <p class="about-modal__eyebrow">Team</p>
+          <h2 id="about-bio-name">Scott Andrews</h2>
+          <p class="about-modal__title" id="about-bio-title">Owner</p>
+          <div class="about-modal__bio" id="about-bio-text"></div>
+          <a class="about-modal__linkedin" id="about-bio-linkedin" href="https://www.linkedin.com/in/scott-andrews-4215b1a/" target="_blank" rel="noopener noreferrer" hidden>Connect on LinkedIn</a>
+        </div>
       </div>
-      <h2 id="about-bio-name">Scott Andrews</h2>
-      <p class="about-modal__title" id="about-bio-title">Owner</p>
-      <div class="about-modal__bio" id="about-bio-text"></div>
-      <a class="about-modal__linkedin" id="about-bio-linkedin" href="https://www.linkedin.com/in/scott-andrews-4215b1a/" target="_blank" rel="noopener noreferrer" hidden>Connect on LinkedIn</a>
     </div>
   </div>
 
   <div id="site-footer"></div>
   <script src="../assets/js/site.js?v=20261221credit1"></script>
-  <script src="../assets/js/about-us.js?v=20261220about8"></script>
+  <script src="../assets/js/about-us.js?v=20261221bio1"></script>
 </body>
 </html>

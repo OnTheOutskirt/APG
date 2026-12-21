@@ -3,6 +3,7 @@
   if (!modal) return;
 
   const dialog = modal.querySelector(".about-modal__dialog");
+  const content = modal.querySelector(".about-modal__content");
   const nameEl = document.getElementById("about-bio-name");
   const titleEl = document.getElementById("about-bio-title");
   const textEl = document.getElementById("about-bio-text");
@@ -49,6 +50,7 @@
     photoEl.src = trigger.dataset.bioPhoto || "";
     photoEl.alt = trigger.dataset.bioName || "";
     dialog.scrollTop = 0;
+    if (content) content.scrollTop = 0;
     modal.hidden = false;
     document.body.classList.add("about-modal-open");
     closeBtn.focus();
