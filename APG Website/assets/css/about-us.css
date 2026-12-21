@@ -382,6 +382,63 @@ body.is-design-a.about-page {
   line-height: 1.58;
 }
 
+.about-trust {
+  background: #faf9f6;
+  border-bottom: 1px solid rgba(20, 44, 64, 0.08);
+  padding: 28px 0 30px;
+}
+
+.about-trust__inner {
+  width: min(1280px, calc(100% - 80px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 40px;
+}
+
+.about-trust__label {
+  margin: 0;
+  flex: 0 0 auto;
+  color: #142c40;
+  font-family: var(--da-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.about-trust__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(20px, 3.5vw, 44px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.about-trust__logos img {
+  display: block;
+  width: auto;
+  height: 22px;
+  max-width: 130px;
+  object-fit: contain;
+  opacity: 0.78;
+  filter: grayscale(1);
+}
+
+.about-trust__logos .is-toyota {
+  height: 20px;
+}
+
+.about-trust__logos .is-mark {
+  height: 44px;
+  max-width: 56px;
+  border-radius: 4px;
+}
+
 .about-clients {
   background: #ffffff;
   padding: 96px 0 88px;
@@ -394,37 +451,22 @@ body.is-design-a.about-page {
   text-align: center;
 }
 
-.about-clients h2 {
-  margin: 0 0 36px;
-  max-width: none;
-  color: #142c40;
-  font-size: clamp(2.05rem, 3.3vw, 3.05rem);
-  line-height: 0.98;
+.about-clients__logo {
+  margin: 0 0 28px;
 }
 
-.about-clients__logos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 28px 48px;
-  list-style: none;
-  margin: 0 0 40px;
-  padding: 0;
-}
-
-.about-clients__logos img {
+.about-clients__logo img {
   display: block;
   width: auto;
   height: 28px;
-  max-width: 160px;
+  max-width: 180px;
   object-fit: contain;
-  opacity: 0.78;
+  opacity: 0.85;
   filter: grayscale(1);
 }
 
-.about-clients__logos .is-toyota {
-  height: 24px;
+.about-clients__logo .is-toyota {
+  height: 26px;
 }
 
 .about-clients__quote {
@@ -667,12 +709,25 @@ body.about-modal-open {
   .about-team__inner,
   .about-brands__inner,
   .about-clients__inner,
+  .about-trust__inner,
   .about-impact__inner {
     width: min(1280px, calc(100% - 40px));
   }
 
   .about-hero__copy {
     padding: 112px 0 44px;
+  }
+
+  .about-trust__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .about-trust__logos {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 18px 22px;
   }
 
   .about-story,
@@ -713,6 +768,7 @@ body.about-modal-open {
   .about-team__inner,
   .about-brands__inner,
   .about-clients__inner,
+  .about-trust__inner,
   .about-impact__inner {
     width: min(1280px, calc(100% - 32px));
   }
@@ -762,7 +818,6 @@ body.about-modal-open {
   .about-diff h2,
   .about-team h2,
   .about-brands h2,
-  .about-clients h2,
   .about-close h2 {
     font-size: 2.42rem;
   }
@@ -771,26 +826,29 @@ body.about-modal-open {
     font-size: 2.2rem;
   }
 
-  .about-clients__logos {
-    flex-wrap: nowrap;
-    gap: 14px;
-    width: 100%;
+  .about-trust__logos {
+    gap: 16px 18px;
   }
 
-  .about-clients__logos li {
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-    justify-content: center;
-  }
-
-  .about-clients__logos img {
-    height: 18px;
-    max-width: 100%;
-  }
-
-  .about-clients__logos .is-toyota {
+  .about-trust__logos img {
     height: 16px;
+  }
+
+  .about-trust__logos .is-toyota {
+    height: 15px;
+  }
+
+  .about-trust__logos .is-mark {
+    height: 38px;
+    max-width: 48px;
+  }
+
+  .about-clients__logo img {
+    height: 22px;
+  }
+
+  .about-clients__logo .is-toyota {
+    height: 20px;
   }
 
   .about-team__list {
@@ -813,10 +871,6 @@ body.about-modal-open {
 
   .about-brands.da-offer {
     padding: 56px 0 60px;
-  }
-
-  .about-clients__logos {
-    gap: 22px 28px;
   }
 
   .about-modal {
