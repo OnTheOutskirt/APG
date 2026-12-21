@@ -1,0 +1,144 @@
+/* Privacy Policy — Design A */
+
+.privacy-page {
+  background: var(--da-cream, #f7f4ef);
+  color: var(--da-ink, #0b1c2c);
+}
+
+.pp-hero {
+  padding: clamp(5.5rem, 12vw, 7.5rem) var(--da-gutter, 1.5rem) clamp(2.5rem, 5vw, 3.5rem);
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(11, 28, 44, 0.06), transparent 55%),
+    linear-gradient(180deg, #eef2f6 0%, var(--da-cream, #f7f4ef) 100%);
+}
+
+.pp-hero__inner {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.pp-eyebrow {
+  margin: 0 0 0.75rem;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--da-navy, #0b1c2c);
+  opacity: 0.7;
+}
+
+.pp-hero h1 {
+  margin: 0 0 1rem;
+  font-family: "AlternateGotNo1D", "Source Sans 3", system-ui, sans-serif;
+  font-size: clamp(2.35rem, 7vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: var(--da-navy, #0b1c2c);
+}
+
+.pp-lead {
+  margin: 0 0 1.25rem;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: clamp(1.05rem, 2.4vw, 1.2rem);
+  line-height: 1.65;
+  color: rgba(11, 28, 44, 0.78);
+}
+
+.pp-updated {
+  margin: 0;
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(11, 28, 44, 0.55);
+}
+
+.pp-body {
+  padding: 0 var(--da-gutter, 1.5rem) clamp(4rem, 10vw, 6.5rem);
+}
+
+.pp-body__inner {
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.pp-section {
+  padding: 1.75rem 0;
+  border-top: 1px solid rgba(11, 28, 44, 0.12);
+}
+
+.pp-section:first-child {
+  border-top: 0;
+  padding-top: 0.5rem;
+}
+
+.pp-section h2 {
+  margin: 0 0 0.85rem;
+  font-family: "AlternateGotNo1D", "Source Sans 3", system-ui, sans-serif;
+  font-size: clamp(1.45rem, 3.5vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--da-navy, #0b1c2c);
+}
+
+.pp-section p,
+.pp-section li {
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgba(11, 28, 44, 0.82);
+}
+
+.pp-section p {
+  margin: 0 0 1rem;
+}
+
+.pp-section p:last-child {
+  margin-bottom: 0;
+}
+
+.pp-section ul {
+  margin: 0 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.pp-section li {
+  margin-bottom: 0.55rem;
+}
+
+.pp-section li:last-child {
+  margin-bottom: 0;
+}
+
+.pp-section a {
+  color: var(--da-navy, #0b1c2c);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+.pp-section a:hover {
+  opacity: 0.75;
+}
+
+@media (max-width: 720px) {
+  .pp-hero {
+    padding-top: clamp(4.75rem, 18vw, 6rem);
+  }
+
+  .pp-hero h1 {
+    font-size: clamp(2.1rem, 9vw, 2.75rem);
+    max-width: 12ch;
+  }
+
+  .pp-section h2 {
+    font-size: clamp(1.35rem, 6vw, 1.65rem);
+  }
+
+  .pp-section p,
+  .pp-section li {
+    font-size: 1rem;
+  }
+}
