@@ -1691,3 +1691,25 @@ body.is-home .site-footer {
     gap: 6px;
   }
 }
+
+/* Image-backed close CTAs: expand media so translateY never reveals edges.
+   Wash + copy stay fixed; only the media layer moves (matches MAA hero parallax). */
+.da-close.is-parallax .da-close__media,
+.brand-close.is-parallax .brand-close__media {
+  top: -14%;
+  bottom: -14%;
+  height: auto;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .da-close.is-parallax .da-close__media,
+  .brand-close.is-parallax .brand-close__media {
+    top: 0;
+    bottom: 0;
+    will-change: auto;
+    transform: none !important;
+  }
+}

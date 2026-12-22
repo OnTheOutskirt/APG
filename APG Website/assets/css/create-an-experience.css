@@ -29,6 +29,12 @@ body {
   min-height: 100%;
 }
 
+html,
+body.is-inquiry {
+  height: 100%;
+  overflow: hidden;
+}
+
 body.is-inquiry {
   background: var(--inq-off);
   color: var(--inq-char);
@@ -36,8 +42,9 @@ body.is-inquiry {
 }
 
 .inq {
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }
@@ -73,7 +80,7 @@ body.is-inquiry {
   flex-direction: column;
   background: var(--inq-off);
   min-height: 0;
-  overflow: auto;
+  overflow: hidden;
 }
 
 .inq-header {
@@ -82,6 +89,21 @@ body.is-inquiry {
   justify-content: space-between;
   gap: 16px;
   padding: 18px 20px 8px;
+  flex-shrink: 0;
+}
+
+.inq-brand {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.inq-logo {
+  display: block;
+  flex-shrink: 0;
 }
 
 .inq-logo img {
@@ -90,11 +112,38 @@ body.is-inquiry {
   height: auto;
 }
 
+.inq-header.is-branded .inq-logo img {
+  width: auto;
+  height: 42px;
+  max-width: min(220px, 48vw);
+  object-fit: contain;
+}
+
+.inq-header[data-brand="agt"].is-branded .inq-logo img {
+  height: 48px;
+  max-width: min(250px, 52vw);
+}
+
+.inq-brand-label {
+  margin: 0;
+  flex: 0 1 auto;
+  font-family: var(--inq-sans);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(20, 44, 64, 0.55);
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
 .inq-return {
   color: var(--inq-navy);
   font-size: 0.92rem;
   font-weight: 600;
   text-decoration: none;
+  flex-shrink: 0;
+  text-align: right;
 }
 
 .inq-return:hover,
@@ -104,6 +153,7 @@ body.is-inquiry {
 
 .inq-progress {
   padding: 8px 20px 0;
+  flex-shrink: 0;
 }
 
 .inq-progress__meta {
@@ -143,6 +193,9 @@ body.is-inquiry {
   flex-direction: column;
   padding: 22px 20px 12px;
   min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .inq-screen[hidden] {
@@ -174,21 +227,12 @@ body.is-inquiry {
 }
 
 .inq-lead,
-.inq-note,
-.inq-brand-note {
+.inq-note {
   margin: 0 0 22px;
   max-width: 34rem;
   color: var(--inq-copy);
   font-size: 1.05rem;
   line-height: 1.55;
-}
-
-.inq-brand-note {
-  margin-top: -10px;
-  margin-bottom: 18px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #142c40;
 }
 
 .inq-note {
@@ -281,6 +325,30 @@ body.is-inquiry {
   gap: 14px;
 }
 
+.inq-screen[data-screen="5"] h1 {
+  margin-bottom: 10px;
+  font-size: clamp(1.85rem, 7vw, 2.7rem);
+}
+
+.inq-screen[data-screen="5"] .inq-form {
+  gap: 10px;
+}
+
+.inq-screen[data-screen="5"] .inq-field input,
+.inq-screen[data-screen="5"] .inq-field textarea {
+  padding: 11px 12px;
+}
+
+.inq-screen[data-screen="5"] .inq-field textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+
+.inq-screen[data-screen="5"] .inq-primary {
+  min-height: 46px;
+  margin-top: 2px;
+}
+
 .inq-field {
   display: grid;
   gap: 6px;
@@ -330,7 +398,18 @@ body.is-inquiry {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 8px 20px 22px;
+  padding: 10px 20px 18px;
+  flex-shrink: 0;
+  background: var(--inq-off);
+  border-top: 1px solid rgba(20, 44, 64, 0.08);
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+}
+
+.inq-back {
+  min-height: 40px;
+  padding: 8px 0;
 }
 
 .inq-call {
@@ -384,6 +463,27 @@ body.is-inquiry {
 
   .inq-header {
     padding-top: 22px;
+    align-items: flex-start;
+  }
+
+  .inq-header.is-branded .inq-logo img {
+    height: 36px;
+    max-width: min(180px, 46vw);
+  }
+
+  .inq-header[data-brand="agt"].is-branded .inq-logo img {
+    height: 40px;
+    max-width: min(200px, 50vw);
+  }
+
+  .inq-brand-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+  }
+
+  .inq-return {
+    font-size: 0.84rem;
+    padding-top: 6px;
   }
 
   .inq-screen h1 {
@@ -397,17 +497,8 @@ body.is-inquiry {
 }
 
 @media (min-width: 900px) {
-  html,
-  body.is-inquiry {
-    height: 100%;
-    overflow: hidden;
-  }
-
   .inq {
     flex-direction: row;
-    height: 100vh;
-    height: 100dvh;
-    min-height: 0;
   }
 
   .inq-visual {
@@ -441,6 +532,17 @@ body.is-inquiry {
 
   .inq-logo img {
     width: 156px;
+  }
+
+  .inq-header.is-branded .inq-logo img {
+    width: auto;
+    height: 52px;
+    max-width: min(280px, 34vw);
+  }
+
+  .inq-header[data-brand="agt"].is-branded .inq-logo img {
+    height: 58px;
+    max-width: min(310px, 36vw);
   }
 
   .inq-main {

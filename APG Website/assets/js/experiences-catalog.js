@@ -29,6 +29,18 @@
       type: "Customer Incentive Travel"
     },
     {
+      id: "maui-bike",
+      brands: ["apg"],
+      program: "incentive",
+      region: "north-america",
+      href: "experiences/",
+      image: "assets/img/maui-bike.jpg?v=20261221bike",
+      alt: "Mountain bikers with orange bikes pausing on a Maui mountain road overlooking the Pacific coastline",
+      place: "Maui, Hawaii",
+      title: "Riding Above Maui",
+      type: "Sales Incentive Travel"
+    },
+    {
       id: "utah-winter",
       brands: ["apg", "maa"],
       program: "incentive",

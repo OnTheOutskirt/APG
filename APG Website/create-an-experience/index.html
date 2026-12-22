@@ -17,7 +17,7 @@
   <link rel="preload" href="../assets/fonts/AlternateGotNo1D-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="../assets/img/apg-create-snowmobile.jpg?v=20261220snow1" as="image">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../assets/css/create-an-experience.css?v=20261220brand1">
+  <link rel="stylesheet" href="../assets/css/create-an-experience.css?v=20261221brand2">
 </head>
 <body class="is-inquiry">
   <div class="inq">
@@ -31,11 +31,20 @@
     </aside>
 
     <div class="inq-panel">
-      <header class="inq-header">
-        <a class="inq-logo" href="../">
-          <img src="../assets/img/apg_logo_transparent.png" alt="Ascent Performance Group" width="220" height="80">
-        </a>
-        <a class="inq-return" href="../">Return to website</a>
+      <header class="inq-header" data-inq-header>
+        <div class="inq-brand">
+          <a class="inq-logo" href="../" data-inq-logo-link>
+            <img
+              src="../assets/img/apg_logo_transparent.png"
+              alt="Ascent Performance Group"
+              width="220"
+              height="80"
+              data-inq-logo
+            >
+          </a>
+          <p class="inq-brand-label" data-inq-brand-label hidden>An APG Brand</p>
+        </div>
+        <a class="inq-return" href="../" data-inq-return>Return to website</a>
       </header>
 
       <div class="inq-progress" id="inq-progress" hidden>
@@ -105,6 +114,7 @@
         <section class="inq-screen" data-screen="5" hidden aria-labelledby="inq-q5">
           <h1 id="inq-q5">Let's get to know you.</h1>
           <form class="inq-form" id="inq-form" novalidate>
+            <input id="inq-brand" name="brand" type="hidden" value="">
             <label class="inq-field">
               <span>Name</span>
               <input id="inq-name" name="name" type="text" autocomplete="name" required>
@@ -126,9 +136,9 @@
             </label>
             <label class="inq-field">
               <span>Additional details <small>Optional</small></span>
-              <textarea id="inq-details" name="details" rows="4"></textarea>
+              <textarea id="inq-details" name="details" rows="3"></textarea>
             </label>
-            <button class="inq-primary" type="submit">Share with Ascent</button>
+            <button class="inq-primary" type="submit">Send Your Request</button>
           </form>
         </section>
 
@@ -156,6 +166,6 @@
       </div>
     </div>
   </div>
-  <script src="../assets/js/create-an-experience.js?v=20261220brand1"></script>
+  <script src="../assets/js/create-an-experience.js?v=20261221brand2"></script>
 </body>
 </html>

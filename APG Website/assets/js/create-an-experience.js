@@ -20,6 +20,31 @@
     apg: "Ascent Performance Group"
   };
 
+  var BRAND_CHROME = {
+    agt: {
+      logo: "../assets/img/brands/agt-logo.png?v=20261221agt1",
+      alt: "Away Games Travel",
+      width: 1021,
+      height: 219,
+      href: "../away-games-travel/"
+    },
+    maa: {
+      logo: "../assets/img/brands/maa-logo.png?v=20261221maa1",
+      alt: "Media Ascent Associates",
+      width: 1022,
+      height: 178,
+      href: "../media-ascent-associates/"
+    }
+  };
+
+  var DEFAULT_CHROME = {
+    logo: "../assets/img/apg_logo_transparent.png",
+    alt: "Ascent Performance Group",
+    width: 220,
+    height: 80,
+    href: "../"
+  };
+
   function readBrandParam() {
     try {
       var brand = new URLSearchParams(window.location.search).get("brand");
@@ -100,30 +125,64 @@
     });
   }
 
-  function brandPrefillDetails() {
-    var brand = state.originBrand || state.answers.originBrand || "";
-    if (!brand || !BRAND_LABELS[brand]) return "";
-    return "Referred from " + BRAND_LABELS[brand] + " website.";
+  function brandLabel(code) {
+    return (code && BRAND_LABELS[code]) || "";
+  }
+
+  function isLegacyBrandPrefill(details) {
+    if (!details) return false;
+    return /^Referred from .+ website\.$/.test(String(details).trim());
+  }
+
+  function syncBrandField() {
+    if (!form || !form.brand) return;
+    form.brand.value = brandLabel(state.originBrand || state.answers.originBrand || "");
+  }
+
+  function applyBrandChrome(brand) {
+    var chrome = (brand && BRAND_CHROME[brand]) || DEFAULT_CHROME;
+    var header = document.querySelector("[data-inq-header]");
+    var logoLink = document.querySelector("[data-inq-logo-link]");
+    var logo = document.querySelector("[data-inq-logo]");
+    var label = document.querySelector("[data-inq-brand-label]");
+    var returnLink = document.querySelector("[data-inq-return]");
+
+    if (header) {
+      header.classList.toggle("is-branded", !!brand);
+      header.setAttribute("data-brand", brand || "");
+    }
+
+    if (logoLink) logoLink.href = chrome.href;
+    if (logo) {
+      logo.src = chrome.logo;
+      logo.alt = chrome.alt;
+      logo.width = chrome.width;
+      logo.height = chrome.height;
+    }
+    if (label) label.hidden = !brand;
+    if (returnLink) returnLink.href = chrome.href;
   }
 
   function applyBrandContext() {
-    var brand = state.originBrand || readBrandParam();
-    if (!brand || !BRAND_LABELS[brand]) return;
+    // URL is the source of truth so a plain visit leaves brand empty.
+    var brand = readBrandParam();
     state.originBrand = brand;
     state.answers.originBrand = brand;
-    var intro = document.querySelector('[data-screen="intro"]');
-    if (intro && !intro.querySelector(".inq-brand-note")) {
-      var note = document.createElement("p");
-      note.className = "inq-brand-note";
-      note.textContent = "You are planning with " + BRAND_LABELS[brand] + ".";
-      var lead = intro.querySelector(".inq-lead");
-      if (lead && lead.parentNode) lead.parentNode.insertBefore(note, lead.nextSibling);
+
+    applyBrandChrome(brand);
+
+    // Remove any previously injected visible brand note.
+    document.querySelectorAll(".inq-brand-note").forEach(function (note) {
+      note.parentNode.removeChild(note);
+    });
+
+    // Clear older message-body brand boilerplate if it was auto-injected.
+    if (isLegacyBrandPrefill(state.answers.details)) {
+      state.answers.details = "";
+      if (form && form.details) form.details.value = "";
     }
-    var prefill = brandPrefillDetails();
-    if (prefill && !state.answers.details) {
-      state.answers.details = prefill;
-      if (form && form.details) form.details.value = prefill;
-    }
+
+    syncBrandField();
     saveState();
   }
 
@@ -133,7 +192,11 @@
     form.company.value = state.answers.company || "";
     form.email.value = state.answers.email || "";
     form.phone.value = state.answers.phone || "";
-    form.details.value = state.answers.details || "";
+    form.details.value = isLegacyBrandPrefill(state.answers.details)
+      ? ""
+      : (state.answers.details || "");
+    if (isLegacyBrandPrefill(state.answers.details)) state.answers.details = "";
+    syncBrandField();
   }
 
   function showScreen(next, focusHeading) {

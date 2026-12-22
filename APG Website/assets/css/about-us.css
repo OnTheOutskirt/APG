@@ -92,8 +92,7 @@ body.is-design-a.about-page {
 .about-diff__inner,
 .about-team__inner,
 .about-brands__inner,
-.about-clients__inner,
-.about-impact__inner {
+.about-clients__inner {
   width: min(1280px, calc(100% - 80px));
   margin: 0 auto;
 }
@@ -140,124 +139,24 @@ body.is-design-a.about-page {
   object-position: center center;
 }
 
-.about-impact {
+/* Toyota quote: navy band between cream story and white differentiators */
+.about-page .da-quote {
   background: #142c40;
   color: #faf9f6;
-  padding: 52px 0 48px;
 }
 
-.about-impact h2 {
-  margin: 0 0 28px;
+.about-page .da-quote__logo {
+  filter: grayscale(1) brightness(0) invert(1);
+  opacity: 0.9;
+}
+
+.about-page .da-quote__blockquote p,
+.about-page .da-quote__name {
   color: #faf9f6;
-  font-size: clamp(1.85rem, 2.8vw, 2.45rem);
-  line-height: 1;
 }
 
-.about-impact__stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px 28px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.about-impact__stats li {
-  padding-top: 16px;
-  border-top: 1px solid rgba(250, 249, 246, 0.16);
-}
-
-.about-impact__value {
-  display: block;
-  color: #faf9f6;
-  font-family: var(--da-heading);
-  font-size: clamp(2rem, 3vw, 2.7rem);
-  letter-spacing: 0.04em;
-  line-height: 1;
-}
-
-.about-impact__label {
-  display: block;
-  margin-top: 8px;
-  max-width: 16rem;
-  color: rgba(250, 249, 246, 0.82);
-  font-family: var(--da-sans);
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-
-.about-impact__trust {
-  margin-top: 36px;
-  padding-top: 28px;
-  border-top: 1px solid rgba(250, 249, 246, 0.16);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px 40px;
-}
-
-.about-impact__trust-label {
-  margin: 0;
-  flex: 0 0 auto;
+.about-page .da-quote__org {
   color: rgba(250, 249, 246, 0.72);
-  font-family: var(--da-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.about-impact__logos {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: clamp(20px, 3.5vw, 44px);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.about-impact__logos img {
-  display: block;
-  width: auto;
-  height: 22px;
-  max-width: 130px;
-  object-fit: contain;
-  opacity: 0.82;
-  filter: brightness(0) invert(1);
-}
-
-.about-impact__logos .is-toyota {
-  height: 20px;
-}
-
-.about-impact__logos .is-client {
-  height: 28px;
-  max-width: 120px;
-  opacity: 0.92;
-  filter: brightness(0) invert(1);
-}
-
-.about-impact__logos .is-client--seal {
-  height: 44px;
-  max-width: 56px;
-  padding: 4px;
-  border-radius: 4px;
-  background: rgba(250, 249, 246, 0.94);
-  opacity: 1;
-  filter: none;
-  box-sizing: content-box;
-}
-
-.about-impact__logos .is-client--stacked {
-  height: 36px;
-  max-width: 72px;
-}
-
-.about-impact__logos .is-client--wide {
-  height: 22px;
-  max-width: 140px;
 }
 
 .about-diff {
@@ -731,24 +630,12 @@ body.about-modal-open {
   .about-diff__inner,
   .about-team__inner,
   .about-brands__inner,
-  .about-clients__inner,
-  .about-impact__inner {
+  .about-clients__inner {
     width: min(1280px, calc(100% - 40px));
   }
 
   .about-hero__copy {
     padding: 112px 0 44px;
-  }
-
-  .about-impact__trust {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-  }
-
-  .about-impact__logos {
-    justify-content: flex-start;
-    gap: 18px 22px;
   }
 
   .about-story,
@@ -768,14 +655,6 @@ body.about-modal-open {
     margin: 0 auto;
   }
 
-  .about-impact__stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .about-impact__label {
-    max-width: none;
-  }
-
   .about-team__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
@@ -788,8 +667,7 @@ body.about-modal-open {
   .about-diff__inner,
   .about-team__inner,
   .about-brands__inner,
-  .about-clients__inner,
-  .about-impact__inner {
+  .about-clients__inner {
     width: min(1280px, calc(100% - 32px));
   }
 
@@ -821,66 +699,12 @@ body.about-modal-open {
     grid-template-columns: 1fr;
   }
 
-  .about-impact__stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px 16px;
-  }
-
-  .about-impact__value {
-    font-size: 1.85rem;
-  }
-
-  .about-impact__label {
-    font-size: 0.86rem;
-  }
-
   .about-story h2,
   .about-diff h2,
   .about-team h2,
   .about-brands h2,
   .about-close h2 {
     font-size: 2.42rem;
-  }
-
-  .about-impact h2 {
-    font-size: 2.2rem;
-  }
-
-  .about-impact__trust {
-    margin-top: 28px;
-    padding-top: 22px;
-  }
-
-  .about-impact__logos {
-    gap: 16px 18px;
-  }
-
-  .about-impact__logos img {
-    height: 16px;
-  }
-
-  .about-impact__logos .is-toyota {
-    height: 15px;
-  }
-
-  .about-impact__logos .is-client {
-    height: 24px;
-    max-width: 100px;
-  }
-
-  .about-impact__logos .is-client--seal {
-    height: 38px;
-    max-width: 48px;
-  }
-
-  .about-impact__logos .is-client--stacked {
-    height: 32px;
-    max-width: 64px;
-  }
-
-  .about-impact__logos .is-client--wide {
-    height: 18px;
-    max-width: 120px;
   }
 
   .about-team__list {

@@ -49,7 +49,7 @@ $ogDescTag  <meta property="og:type" content="website">
     <p class="page-shell-note">Page architecture placeholder. Content coming soon.</p>
   </main>
   <div id="site-footer"></div>
-  <script src="${assetRoot}assets/js/site.js?v=20261219round2"></script>
+  <script src="${assetRoot}assets/js/site.js?v=20261221cae1"></script>
 </body>
 </html>
 "@

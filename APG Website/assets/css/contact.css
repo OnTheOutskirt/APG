@@ -168,10 +168,6 @@
   background: #ffffff;
 }
 
-.contact-close .da-close__media img {
-  object-position: center 44%;
-}
-
 @media (max-width: 980px) {
   .contact-hero__inner,
   .contact-main__inner {

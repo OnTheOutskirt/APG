@@ -77,9 +77,44 @@
   }
 
   function designAFooterHTML() {
-    return `
-<footer class="site-footer site-footer--design-a">
-  <div class="da-footer">
+    var isAgt = document.body.classList.contains("brand-agt-page");
+    var isMaa = document.body.classList.contains("brand-maa-page");
+    var footerBrandClass = isAgt
+      ? "site-footer site-footer--design-a site-footer--agt"
+      : isMaa
+        ? "site-footer site-footer--design-a site-footer--maa"
+        : "site-footer site-footer--design-a";
+    var brandColumn = isAgt
+      ? `
+    <div class="da-footer__brand">
+      <a class="da-footer__logo da-footer__logo--agt" href="${withRoot("/away-games-travel/")}">
+        <img src="${withRoot("/assets/img/brands/agt-logo-white.png")}?v=20261221agt1" alt="Away Games Travel" width="1021" height="219">
+      </a>
+      <p class="brand-nav__label">An APG Brand</p>
+      <p class="da-footer__tagline">Be There When History Happens.</p>
+      <a class="da-footer__apg-link" href="${withRoot("/")}">Ascent Performance Group</a>
+      <div class="da-footer__socials" aria-label="Social">
+        <a href="https://bo.linkedin.com/company/ascent-performance-group" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">${icon.linkedin}</a>
+        <a href="https://www.instagram.com/ascentperformancegroup/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">${icon.instagram}</a>
+        <a href="https://www.facebook.com/ascentperformancegroup/" aria-label="Facebook" target="_blank" rel="noopener noreferrer">${icon.facebook}</a>
+      </div>
+    </div>`
+      : isMaa
+        ? `
+    <div class="da-footer__brand">
+      <a class="da-footer__logo da-footer__logo--maa" href="${withRoot("/media-ascent-associates/")}">
+        <img src="${withRoot("/assets/img/brands/maa-logo-white.png")}?v=20261221maa4" alt="Media Ascent Associates" width="1022" height="178">
+      </a>
+      <p class="brand-nav__label">An APG Brand</p>
+      <p class="da-footer__tagline">Beyond the Sale. Beyond the Ordinary.</p>
+      <a class="da-footer__apg-link" href="${withRoot("/")}">Ascent Performance Group</a>
+      <div class="da-footer__socials" aria-label="Social">
+        <a href="https://bo.linkedin.com/company/ascent-performance-group" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">${icon.linkedin}</a>
+        <a href="https://www.instagram.com/ascentperformancegroup/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">${icon.instagram}</a>
+        <a href="https://www.facebook.com/ascentperformancegroup/" aria-label="Facebook" target="_blank" rel="noopener noreferrer">${icon.facebook}</a>
+      </div>
+    </div>`
+      : `
     <div class="da-footer__brand">
       <a class="da-footer__logo" href="${withRoot("/")}">
         <img src="${withRoot("/assets/img/apg_logo_white.png")}" alt="Ascent Performance Group" width="220" height="80">
@@ -90,7 +125,27 @@
         <a href="https://www.instagram.com/ascentperformancegroup/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">${icon.instagram}</a>
         <a href="https://www.facebook.com/ascentperformancegroup/" aria-label="Facebook" target="_blank" rel="noopener noreferrer">${icon.facebook}</a>
       </div>
-    </div>
+    </div>`;
+
+    var ctaHref = isAgt
+      ? withRoot("/create-an-experience/?brand=agt")
+      : isMaa
+        ? withRoot("/create-an-experience/?brand=maa")
+        : withRoot("/create-an-experience/");
+    var ctaColumn = `
+      <div class="da-footer__col da-footer__col--cta">
+        <p class="da-footer__heading">Let's Create Something</p>
+        <div class="da-footer__cta-panel">
+          <p class="da-footer__cta-lead">Your next great experience starts here.</p>
+          <a class="da-footer__cta" href="${ctaHref}">Let's Talk</a>
+        </div>
+        <a class="da-footer__phone" href="tel:+12814198535">281-419-8535</a>
+      </div>`;
+
+    return `
+<footer class="${footerBrandClass}">
+  <div class="da-footer">
+    ${brandColumn}
 
     <nav class="da-footer__nav" aria-label="Footer">
       <div class="da-footer__col">
@@ -117,12 +172,7 @@
           <li><a href="${withRoot("/trip-cost-calculator/")}">Travel Budget Calculator</a></li>
         </ul>
       </div>
-      <div class="da-footer__col da-footer__col--cta">
-        <p class="da-footer__heading">Let's Create Something</p>
-        <p class="da-footer__cta-lead">Your next great experience starts here.</p>
-        <a class="da-footer__cta" href="${withRoot("/create-an-experience/")}">Let's Talk</a>
-        <a class="da-footer__phone" href="tel:+12814198535">281-419-8535</a>
-      </div>
+      ${ctaColumn}
     </nav>
   </div>
 
@@ -163,9 +213,9 @@
         <ul class="footer-nav__list">
           <li><a href="${withRoot("/experiences/")}">Experiences</a></li>
           <li><a href="${withRoot("/what-we-do/")}">What We Do</a></li>
-          <li><a href="${withRoot("/programs/")}">Programs</a></li>
-          <li><a href="${withRoot("/services/")}">Services</a></li>
-          <li><a href="${withRoot("/industries/")}">Industries</a></li>
+          <li><a href="${withRoot("/group-incentive-travel/")}">Group Incentive Travel</a></li>
+          <li><a href="${withRoot("/meetings-and-events/")}">Meetings &amp; Events</a></li>
+          <li><a href="${withRoot("/affinity-association-travel/")}">Affinity Travel</a></li>
         </ul>
       </div>
       <div class="footer-nav__col">
@@ -182,7 +232,7 @@
         <ul class="footer-nav__list">
           <li><a href="${withRoot("/insights-hub/")}">Insights</a></li>
           <li><a href="${withRoot("/trip-cost-calculator/")}">Travel Budget Calculator</a></li>
-          <li><a href="${withRoot("/plan-a-program/")}">Plan a Program</a></li>
+          <li><a href="${withRoot("/create-an-experience/")}">Create an Experience</a></li>
         </ul>
       </div>
     </nav>
@@ -203,98 +253,209 @@
 </footer>`;
   }
 
+  const isBrandPage =
+    document.body.classList.contains("brand-agt-page") ||
+    document.body.classList.contains("brand-maa-page");
+
   const headerMount = document.getElementById("site-header");
   const footerMount = document.getElementById("site-footer");
-  if (headerMount) headerMount.outerHTML = headerHTML();
+  if (headerMount) {
+    if (isBrandPage) {
+      headerMount.remove();
+    } else {
+      headerMount.outerHTML = headerHTML();
+    }
+  }
   if (footerMount) footerMount.outerHTML = footerHTML();
 
-  const nav = document.querySelector(".site-nav");
-  const toggle = document.querySelector(".nav-toggle");
-  const brandsItem = document.querySelector(".nav-item--brands");
-  const brandsTrigger = document.querySelector("#brands-trigger");
-  const desktopQuery = window.matchMedia("(min-width: 981px)");
-  const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-  let brandsCloseTimer = 0;
-  let suppressBrandsFocusOpen = false;
-  let brandsPointerFocus = false;
+  if (!isBrandPage) {
+    const nav = document.querySelector(".site-nav");
+    const toggle = document.querySelector(".nav-toggle");
+    const brandsItem = document.querySelector(".nav-item--brands");
+    const brandsTrigger = document.querySelector("#brands-trigger");
+    const desktopQuery = window.matchMedia("(min-width: 981px)");
+    const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+    let brandsCloseTimer = 0;
+    let suppressBrandsFocusOpen = false;
+    let brandsPointerFocus = false;
 
-  const isDesktopNav = () => desktopQuery.matches;
-  const canHoverOpen = () => isDesktopNav() && hoverQuery.matches;
+    const isDesktopNav = () => desktopQuery.matches;
+    const canHoverOpen = () => isDesktopNav() && hoverQuery.matches;
 
-  function setMobileOpen(open) {
-    nav?.classList.toggle("is-mobile-open", open);
-    toggle?.setAttribute("aria-expanded", open ? "true" : "false");
-    toggle?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    if (!open) setBrandsOpen(false);
-  }
-
-  function setBrandsOpen(open) {
-    window.clearTimeout(brandsCloseTimer);
-    brandsItem?.classList.toggle("is-open", open);
-    brandsTrigger?.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-
-  function scheduleBrandsClose() {
-    window.clearTimeout(brandsCloseTimer);
-    brandsCloseTimer = window.setTimeout(() => setBrandsOpen(false), 140);
-  }
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    if (brandsItem?.classList.contains("is-open")) {
-      suppressBrandsFocusOpen = true;
-      setBrandsOpen(false);
-      brandsTrigger?.focus();
-      window.requestAnimationFrame(() => {
-        suppressBrandsFocusOpen = false;
-      });
-      return;
+    function setMobileOpen(open) {
+      nav?.classList.toggle("is-mobile-open", open);
+      toggle?.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      if (!open) setBrandsOpen(false);
     }
-    setMobileOpen(false);
-  });
 
-  toggle?.addEventListener("click", () => {
-    setMobileOpen(!nav?.classList.contains("is-mobile-open"));
-  });
+    function setBrandsOpen(open) {
+      window.clearTimeout(brandsCloseTimer);
+      brandsItem?.classList.toggle("is-open", open);
+      brandsTrigger?.setAttribute("aria-expanded", open ? "true" : "false");
+    }
 
-  brandsTrigger?.addEventListener("pointerdown", () => {
-    brandsPointerFocus = true;
-  });
+    function scheduleBrandsClose() {
+      window.clearTimeout(brandsCloseTimer);
+      brandsCloseTimer = window.setTimeout(() => setBrandsOpen(false), 140);
+    }
 
-  brandsTrigger?.addEventListener("click", (event) => {
-    event.stopPropagation();
-    brandsPointerFocus = false;
-    const open = brandsItem?.classList.contains("is-open");
-    if (canHoverOpen() && event.detail > 0 && open) {
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (brandsItem?.classList.contains("is-open")) {
+        suppressBrandsFocusOpen = true;
+        setBrandsOpen(false);
+        brandsTrigger?.focus();
+        window.requestAnimationFrame(() => {
+          suppressBrandsFocusOpen = false;
+        });
+        return;
+      }
+      setMobileOpen(false);
+    });
+
+    toggle?.addEventListener("click", () => {
+      setMobileOpen(!nav?.classList.contains("is-mobile-open"));
+    });
+
+    brandsTrigger?.addEventListener("pointerdown", () => {
+      brandsPointerFocus = true;
+    });
+
+    brandsTrigger?.addEventListener("click", (event) => {
+      event.stopPropagation();
+      brandsPointerFocus = false;
+      const open = brandsItem?.classList.contains("is-open");
+      if (canHoverOpen() && event.detail > 0 && open) {
+        setBrandsOpen(true);
+        return;
+      }
+      setBrandsOpen(!open);
+    });
+
+    brandsItem?.addEventListener("mouseenter", () => {
+      if (canHoverOpen()) setBrandsOpen(true);
+    });
+
+    brandsItem?.addEventListener("mouseleave", () => {
+      if (canHoverOpen()) scheduleBrandsClose();
+    });
+
+    brandsItem?.addEventListener("focusin", () => {
+      if (suppressBrandsFocusOpen || brandsPointerFocus) return;
       setBrandsOpen(true);
+    });
+
+    brandsItem?.addEventListener("focusout", (event) => {
+      if (!brandsItem.contains(event.relatedTarget)) setBrandsOpen(false);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!brandsItem?.contains(event.target)) setBrandsOpen(false);
+    });
+
+    desktopQuery.addEventListener("change", () => {
+      setMobileOpen(false);
+      setBrandsOpen(false);
+    });
+  }
+})();
+
+/* Subtle transform parallax for image-backed close CTAs site-wide.
+   Matches MAA hero parallax: media only, softer on narrow viewports. */
+(function () {
+  var sections = Array.prototype.slice
+    .call(document.querySelectorAll(".da-close, .brand-close"))
+    .filter(function (section) {
+      var media = section.querySelector(".da-close__media, .brand-close__media");
+      return !!(media && media.querySelector("img, video, picture"));
+    });
+
+  if (!sections.length) return;
+
+  var reduceMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var ticking = false;
+  var active = false;
+  var items = sections.map(function (section) {
+    return {
+      section: section,
+      media: section.querySelector(".da-close__media, .brand-close__media"),
+    };
+  });
+
+  function parallaxFactor() {
+    /* Softer on narrow viewports to stay smooth on iOS. */
+    return window.innerWidth <= 640 ? 0.16 : 0.28;
+  }
+
+  function clearTransforms() {
+    items.forEach(function (item) {
+      item.media.style.transform = "";
+    });
+  }
+
+  function disableParallax() {
+    active = false;
+    items.forEach(function (item) {
+      item.section.classList.remove("is-parallax");
+    });
+    clearTransforms();
+  }
+
+  function updateParallax() {
+    if (!active) return;
+
+    var factor = parallaxFactor();
+    var vh = window.innerHeight;
+
+    items.forEach(function (item) {
+      var rect = item.section.getBoundingClientRect();
+      if (rect.bottom <= 0 || rect.top >= vh) {
+        item.media.style.transform = "translate3d(0, 0, 0)";
+        return;
+      }
+
+      var offset = -rect.top * factor;
+      var maxShift = item.section.offsetHeight * 0.12;
+      if (offset > maxShift) offset = maxShift;
+      if (offset < -maxShift) offset = -maxShift;
+      item.media.style.transform = "translate3d(0, " + offset.toFixed(2) + "px, 0)";
+    });
+  }
+
+  function requestUpdate() {
+    if (!active || ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      ticking = false;
+      updateParallax();
+    });
+  }
+
+  function enableParallax() {
+    if (reduceMotionMq.matches) {
+      disableParallax();
       return;
     }
-    setBrandsOpen(!open);
-  });
+    active = true;
+    items.forEach(function (item) {
+      item.section.classList.add("is-parallax");
+    });
+    updateParallax();
+  }
 
-  brandsItem?.addEventListener("mouseenter", () => {
-    if (canHoverOpen()) setBrandsOpen(true);
-  });
+  function onReduceMotionChange() {
+    if (reduceMotionMq.matches) disableParallax();
+    else enableParallax();
+  }
 
-  brandsItem?.addEventListener("mouseleave", () => {
-    if (canHoverOpen()) scheduleBrandsClose();
-  });
+  enableParallax();
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate, { passive: true });
 
-  brandsItem?.addEventListener("focusin", () => {
-    if (suppressBrandsFocusOpen || brandsPointerFocus) return;
-    setBrandsOpen(true);
-  });
-
-  brandsItem?.addEventListener("focusout", (event) => {
-    if (!brandsItem.contains(event.relatedTarget)) setBrandsOpen(false);
-  });
-
-  document.addEventListener("click", (event) => {
-    if (!brandsItem?.contains(event.target)) setBrandsOpen(false);
-  });
-
-  desktopQuery.addEventListener("change", () => {
-    setMobileOpen(false);
-    setBrandsOpen(false);
-  });
+  if (typeof reduceMotionMq.addEventListener === "function") {
+    reduceMotionMq.addEventListener("change", onReduceMotionChange);
+  } else if (typeof reduceMotionMq.addListener === "function") {
+    reduceMotionMq.addListener(onReduceMotionChange);
+  }
 })();

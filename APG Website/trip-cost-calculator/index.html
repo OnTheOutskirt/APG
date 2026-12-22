@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trip Cost Calculator | Ascent Performance Group</title>
+  <meta name="description" content="Estimate your corporate incentive travel budget in about two minutes. Get a planning range based on group size, destination, trip length, and experience level.">
+  <meta property="og:title" content="Trip Cost Calculator | Ascent Performance Group">
+  <meta property="og:description" content="Estimate your corporate incentive travel budget in about two minutes. Get a planning range based on group size, destination, trip length, and experience level.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ascent Performance Group">
+  <link rel="icon" href="../assets/img/favicon-32x32.webp" sizes="32x32" type="image/webp">
+  <link rel="icon" href="../assets/img/favicon-192x192.webp" sizes="192x192" type="image/webp">
+  <link rel="apple-touch-icon" href="../assets/img/favicon-180x180.webp">
+  <meta name="msapplication-TileImage" content="../assets/img/favicon-270x270.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://assets.calendly.com" crossorigin>
+  <link rel="dns-prefetch" href="https://calendly.com">
+  <link rel="preload" href="../assets/fonts/AlternateGotNo1D-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261221parallax1">
+  <link rel="stylesheet" href="../assets/css/design-a.css?v=20261221talk1">
+  <link rel="stylesheet" href="../assets/css/trip-cost-calculator.css?v=20261221tcc3">
+</head>
+<body class="is-design-a tcc-page" data-root="../">
+  <div id="site-header"></div>
+  <main id="content">
+    <section class="tcc-hero" aria-labelledby="tcc-hero-title">
+      <div class="tcc-hero__inner">
+        <p class="tcc-eyebrow tcc-eyebrow--light">Incentive Travel Budget Planner</p>
+        <h1 id="tcc-hero-title">Estimate Your Program.</h1>
+        <p class="tcc-hero__lead">Get a customized planning range based on your group size, destination, trip length, and preferred experience.</p>
+        <a class="da-hero__cta tcc-hero__cta" href="#calculator">Estimate My Trip Cost</a>
+        <p class="tcc-hero__note">Takes about two minutes.</p>
+      </div>
+    </section>
+
+    <section class="tcc-calc" id="calculator" aria-labelledby="tcc-calc-title">
+      <div class="tcc-calc__intro">
+        <p class="tcc-eyebrow">Interactive Tool</p>
+        <h2 id="tcc-calc-title">How Much Would Your Incentive Trip Actually Cost?</h2>
+        <p>Build your program in about 30 seconds and get an instant, realistic budget range. No sales call required.</p>
+      </div>
+
+      <div class="tcc-calc__wrap" id="opt3">
+        <div class="tcc-calc__grid calc-grid">
+          <div class="tcc-inputs">
+            <h3><span class="tcc-dot" aria-hidden="true"></span> Design Your Program</h3>
+
+            <div class="tcc-slider">
+              <div class="tcc-slider__lab">
+                <b>Number of Travelers</b>
+                <input class="tcc-slider__num" type="number" id="vWin" min="5" max="200" step="1" value="25">
+              </div>
+              <input type="range" id="sWin" min="5" max="200" step="1" value="25">
+            </div>
+
+            <div class="tcc-slider">
+              <div class="tcc-slider__lab">
+                <b>Trip Length (Nights)</b>
+                <input class="tcc-slider__num" type="number" id="vNights" min="2" max="10" step="1" value="4">
+              </div>
+              <input type="range" id="sNights" min="2" max="10" step="1" value="4">
+            </div>
+
+            <div class="tcc-field">
+              <label>Destination</label>
+              <div class="tcc-seg" id="segDest" role="group" aria-label="Destination">
+                <button type="button" data-key="us" class="on">U.S.</button>
+                <button type="button" data-key="mx">Mexico/Caribbean</button>
+                <button type="button" data-key="eu">Europe</button>
+              </div>
+            </div>
+
+            <div class="tcc-field">
+              <label>Resort Style</label>
+              <div class="tcc-seg tcc-seg--accent" id="segLux" role="group" aria-label="Resort style">
+                <button type="button" data-key="prem">Premium</button>
+                <button type="button" data-key="ai">All-Inclusive</button>
+                <button type="button" data-key="lux" class="on">Luxury</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tcc-result">
+            <div class="tcc-summary">
+              <div class="tcc-summary__row"><span>Travelers</span><b id="sumTotal">25</b></div>
+              <div class="tcc-summary__row"><span>Trip Length</span><b id="sumNights">4 Nights</b></div>
+              <div class="tcc-summary__row"><span>Destination</span><b id="sumDest">U.S.</b></div>
+              <div class="tcc-summary__row"><span>Resort Style</span><b id="sumLux">Luxury</b></div>
+            </div>
+
+            <div id="calcGate">
+              <div class="tcc-locked">
+                <span class="tcc-lockpill">Locked</span>
+                <div class="tcc-estlabel">Estimated Program Investment</div>
+                <div class="tcc-est tcc-est--blur" aria-hidden="true">$XXX,XXX</div>
+                <div class="tcc-per">Enter your details to reveal your custom estimate</div>
+              </div>
+              <form id="revealForm" class="tcc-reveal-form" novalidate>
+                <div class="tcc-name-row">
+                  <label class="visually-hidden" for="rfFirstName">First name</label>
+                  <input type="text" id="rfFirstName" name="firstName" placeholder="First name" required autocomplete="given-name">
+                  <label class="visually-hidden" for="rfLastName">Last name</label>
+                  <input type="text" id="rfLastName" name="lastName" placeholder="Last name" required autocomplete="family-name">
+                </div>
+                <label class="visually-hidden" for="rfCompany">Company</label>
+                <input type="text" id="rfCompany" name="company" placeholder="Company" required autocomplete="organization">
+                <label class="visually-hidden" for="rfEmail">Work email</label>
+                <input type="email" id="rfEmail" name="email" placeholder="Work email" required autocomplete="email">
+                <label class="visually-hidden" for="rfRevenue">Estimated company revenue</label>
+                <select id="rfRevenue" name="revenue" required>
+                  <option value="" disabled selected hidden>Estimated company revenue</option>
+                  <option>Under $50M</option>
+                  <option>$50M - $250M</option>
+                  <option>$250M - $1B</option>
+                  <option>$1B+</option>
+                </select>
+                <label class="tcc-consent">
+                  <input type="checkbox" id="rfConsent" name="consent" required checked>
+                  <span>I agree to receive emails about my estimate and related program information from Ascent Performance Group.</span>
+                </label>
+                <button class="tcc-btn" type="submit">Reveal My Estimate</button>
+                <p class="tcc-form-error" id="revealError" hidden></p>
+              </form>
+            </div>
+
+            <div id="calcLoading" hidden aria-live="polite" aria-busy="true">
+              <div class="tcc-load">
+                <div class="tcc-load__ring" aria-hidden="true"></div>
+                <div class="tcc-estlabel">Estimated Program Investment</div>
+                <div class="tcc-load__msg" id="revealLoadMsg">Analyzing your trip details...</div>
+                <div class="tcc-load__bar"><span id="revealLoadBar"></span></div>
+              </div>
+            </div>
+
+            <div id="calcReveal" hidden>
+              <div class="tcc-estlabel">Estimated Program Investment</div>
+              <div class="tcc-est" id="estRange">$175K - $225K</div>
+              <div class="tcc-per" id="perPerson">About $4,000 per person, all-in</div>
+
+              <div class="tcc-estlabel tcc-incl-hd">Includes</div>
+              <ul class="tcc-incl">
+                <li><span class="tcc-ck" aria-hidden="true">✓</span> Airfare &amp; ground transportation</li>
+                <li><span class="tcc-ck" aria-hidden="true">✓</span> Hotel accommodations</li>
+                <li id="inclActsLi"><span class="tcc-ck" aria-hidden="true">✓</span> Includes 2 Activities</li>
+                <li><span class="tcc-ck" aria-hidden="true">✓</span> Includes 2 Group Dinners</li>
+                <li><span class="tcc-ck" aria-hidden="true">✓</span> Travel staff &amp; program management</li>
+              </ul>
+
+              <p class="tcc-est-note">Ballpark estimate for planning purposes only. Every element can be tailored up or down to match your vision and budget.</p>
+
+              <div class="tcc-feedback" id="feedbackBox">
+                <div id="fbStep1" class="tcc-feedback-step">
+                  <div class="tcc-fstep">Next step</div>
+                  <div class="tcc-flab">How does this estimate feel?</div>
+                  <p class="tcc-fhint">Pick one to continue</p>
+                  <label class="tcc-feedback-opt">
+                    <input type="radio" name="fbFeel" value="expecting">
+                    <span>This is in the range I expected</span>
+                    <span class="tcc-arrow" aria-hidden="true">→</span>
+                  </label>
+                  <label class="tcc-feedback-opt">
+                    <input type="radio" name="fbFeel" value="expensive">
+                    <span>This is <span class="tcc-u">higher</span> than I expected</span>
+                    <span class="tcc-arrow" aria-hidden="true">→</span>
+                  </label>
+                </div>
+
+                <div id="ctaExpecting" class="tcc-next-step tcc-feedback-step" hidden>
+                  <div class="tcc-fstep">Step 2 of 2</div>
+                  <b>Great. Let's turn this into a real proposal.</b>
+                  <p>Get an itemized budget and recommended destinations on a 20-minute call with an Ascent strategist.</p>
+                  <a href="#" class="tcc-btn" id="btnSchedule">Schedule My Strategy Call</a>
+                </div>
+
+                <div id="ctaExpensive" class="tcc-next-step tcc-feedback-step" hidden>
+                  <div class="tcc-fstep">Step 2 of 2</div>
+                  <b>Totally fair. Let's find a better fit.</b>
+                  <p>Budgets stretch further than most people expect. We'll show you ways to right-size the program without losing the impact.</p>
+                  <a href="#" class="tcc-btn" id="btnRightSize">Explore Right-Sized Options</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tcc-calendly" id="calendlyPanel" hidden>
+          <div class="tcc-calendly__head">
+            <h2 id="calTitle">Pick a time that works for you</h2>
+            <p id="calSub">Book a quick call and we'll walk through your program options together.</p>
+          </div>
+          <div id="calendlyInline"></div>
+          <div class="tcc-calendly__fallback">
+            <p>Having trouble loading the scheduler? Open Calendly in a new tab.</p>
+            <a class="tcc-btn tcc-btn--outline" id="calendlyOpenBtn" href="https://calendly.com/casey-lazar-ascentperformancegroup/30min" target="_blank" rel="noopener noreferrer">Open Calendly</a>
+          </div>
+        </div>
+
+        <div class="tcc-thankyou" id="thankYouPanel" hidden>
+          <div class="tcc-thankyou__card">
+            <div class="tcc-thankyou__check" aria-hidden="true">✓</div>
+            <h2>You're booked</h2>
+            <p>Thanks for scheduling. Check your email for the calendar invite. We look forward to talking through your incentive trip.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tcc-why" aria-labelledby="tcc-why-title">
+      <div class="tcc-why__inner">
+        <p class="tcc-eyebrow">Plan With Confidence</p>
+        <h2 id="tcc-why-title">Why Start With an Estimate?</h2>
+        <p class="tcc-why__lead">Establishing a realistic budget is one of the first steps in planning a successful corporate incentive travel program. Our estimator gives your team a practical starting point before you begin reviewing destinations, resorts, and program experiences.</p>
+        <ul class="tcc-why__grid">
+          <li class="tcc-panel">
+            <h3>Instant Planning Range</h3>
+            <p>Receive a preliminary investment range in approximately two minutes.</p>
+          </li>
+          <li class="tcc-panel">
+            <h3>Real Program Factors</h3>
+            <p>Your estimate reflects the major elements of professionally managed group incentive travel.</p>
+          </li>
+          <li class="tcc-panel">
+            <h3>Built for Internal Planning</h3>
+            <p>Give executives and stakeholders a reliable starting point for early budget discussions.</p>
+          </li>
+          <li class="tcc-panel">
+            <h3>No Obligation</h3>
+            <p>Explore the potential investment before deciding whether to begin a formal planning conversation.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tcc-include" aria-labelledby="tcc-include-title">
+      <div class="tcc-include__inner">
+        <p class="tcc-eyebrow">Program Investment</p>
+        <h2 id="tcc-include-title">What Is Included in Your Estimate?</h2>
+        <p class="tcc-include__lead">Your estimated range considers the core components required to deliver an elevated group incentive travel experience.</p>
+        <ul class="tcc-include__grid">
+          <li>
+            <span class="tcc-include__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5.2 17.2 26.8 11.4l-2.6 6.6-6.8 1-1.8 4.6-2.2-.8 1.4-3.6-5.2.8L5.2 17.2z"></path>
+                <path d="M8.4 22.2h9.6l1.8 3H9.2l-.8-3z"></path>
+                <circle cx="12" cy="25.8" r="1.5"></circle>
+                <circle cx="21.2" cy="25.8" r="1.5"></circle>
+              </svg>
+            </span>
+            <h3>Airfare &amp; Transportation</h3>
+            <p>Estimated air and ground transportation costs based on your destination and number of travelers.</p>
+          </li>
+          <li>
+            <span class="tcc-include__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.4 26.2V13.4L16 7.8l9.6 5.6v12.8"></path>
+                <path d="M12.2 26.2v-7.2h7.6v7.2"></path>
+                <path d="M12.2 16.4h2.4M17.4 16.4h2.4M12.2 19.8h2.4M17.4 19.8h2.4"></path>
+              </svg>
+            </span>
+            <h3>Hotel Accommodations</h3>
+            <p>Premium, all-inclusive, and luxury resort accommodations selected around your desired experience.</p>
+          </li>
+          <li>
+            <span class="tcc-include__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 6.6 18.2 12l5.8.5-4.4 3.8 1.4 5.6L16 19.2l-4.9 2.7 1.4-5.6-4.4-3.8 5.8-.5L16 6.6z"></path>
+                <circle cx="9.2" cy="23.8" r="2.1"></circle>
+                <circle cx="22.8" cy="23.8" r="2.1"></circle>
+                <path d="M11.2 23.8h9.6"></path>
+              </svg>
+            </span>
+            <h3>Activities &amp; Experiences</h3>
+            <p>Group excursions, recognition events, dining experiences, and destination-specific activities.</p>
+          </li>
+          <li>
+            <span class="tcc-include__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="8.2" y="6.4" width="15.6" height="19.2" rx="1.8"></rect>
+                <path d="M12.2 4.8h7.6v3.2H12.2z"></path>
+                <path d="M12.4 14.2h7.2M12.4 18h7.2M12.4 21.8h4.6"></path>
+                <path d="M12.4 11.2l1.4 1.4 2.6-2.8"></path>
+              </svg>
+            </span>
+            <h3>Program Management</h3>
+            <p>Professional planning, logistics, traveler support, supplier coordination, and on-site execution.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="tcc-programs" aria-labelledby="tcc-programs-title">
+      <div class="tcc-programs__inner">
+        <div class="tcc-programs__copy">
+          <p class="tcc-eyebrow">Corporate Incentive Travel</p>
+          <h2 id="tcc-programs-title">Designed for Meaningful, Business-Driven Programs</h2>
+          <p>Ascent Performance Group works with organizations planning group incentive travel, sales recognition programs, President's Club trips, customer rewards, and executive experiences.</p>
+          <p>Every program can be aligned with your company's objectives, culture, audience, and desired level of experience, from focused leadership retreats to large-scale international incentive programs.</p>
+          <p class="tcc-programs__label">Programs may include:</p>
+          <ul>
+            <li>President's Club and sales incentive travel</li>
+            <li>Employee recognition programs</li>
+            <li>Customer and channel partner incentives</li>
+            <li>Executive retreats and leadership experiences</li>
+            <li>Domestic and international group travel</li>
+          </ul>
+        </div>
+        <figure class="tcc-programs__media">
+          <img
+            src="../assets/img/wwd-incentive-travel.jpg?v=20260321wwd1"
+            alt="Incentive travel group celebrating together at a scenic destination"
+            width="1920"
+            height="1280"
+            loading="lazy"
+          >
+        </figure>
+      </div>
+    </section>
+
+    <section class="tcc-faq" aria-labelledby="tcc-faq-title">
+      <div class="tcc-faq__inner">
+        <div class="tcc-faq__intro">
+          <p class="tcc-eyebrow">Frequently Asked Questions</p>
+          <h2 id="tcc-faq-title">Corporate Incentive Travel Costs</h2>
+          <p class="tcc-faq__lead">Learn more about budgeting for group incentive travel and how your estimated program investment is calculated.</p>
+        </div>
+        <div class="tcc-faq__list">
+          <details>
+            <summary>How much does a corporate incentive travel program cost?</summary>
+            <p>The cost of a corporate incentive travel program depends on the destination, group size, travel dates, trip length, hotel category, airfare, transportation, activities, dining, and level of program management. The estimator provides a preliminary planning range based on the details you select.</p>
+          </details>
+          <details>
+            <summary>How accurate is the trip cost estimate?</summary>
+            <p>The estimate is intended to support initial budgeting and internal planning. It reflects typical program components and real-world incentive travel pricing, but it is not a formal proposal. Final pricing will depend on availability, travel dates, destination, supplier rates, and your customized program requirements.</p>
+          </details>
+          <details>
+            <summary>What factors have the greatest impact on program cost?</summary>
+            <p>The largest cost variables are typically airfare, destination, hotel category, number of travelers, trip length, seasonal demand, activities, group dining, transportation, and the level of on-site support required.</p>
+          </details>
+          <details>
+            <summary>Who is the incentive travel estimator designed for?</summary>
+            <p>It is designed for organizations planning corporate incentive travel, group incentive trips, President's Club programs, sales recognition travel, customer rewards, executive retreats, and similar business travel experiences.</p>
+          </details>
+          <details>
+            <summary>Can an incentive travel program be customized to our budget?</summary>
+            <p>Yes. Destination, trip length, resort category, activities, dining, transportation, and other program elements can be adjusted to balance your business goals, attendee experience, and available budget.</p>
+          </details>
+          <details>
+            <summary>What happens after I receive my estimate?</summary>
+            <p>After reviewing your estimated range, you can connect with Ascent Performance Group to discuss your goals, refine the budget, review destination options, and begin developing a customized program.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="da-close tcc-close" aria-labelledby="tcc-close-title">
+      <div class="da-close__media" aria-hidden="true">
+        <img src="../assets/img/apg-close-lisbon.jpg?v=20261220lisbon" alt="" width="6000" height="4000">
+      </div>
+      <div class="da-close__wash" aria-hidden="true"></div>
+      <div class="da-close__inner">
+        <p class="tcc-eyebrow tcc-eyebrow--light">Build Your Planning Budget</p>
+        <h2 id="tcc-close-title">See What Your Incentive Program Could Cost</h2>
+        <p>Answer a few questions about your group and receive a customized planning range in approximately two minutes.</p>
+        <a class="da-close__cta" href="#calculator">Estimate My Trip Cost</a>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <script src="https://portal.ontheoutskirt.com/client-forms/recaptcha.js"></script>
+  <script src="../assets/js/site.js?v=20261221parallax1"></script>
+  <script src="../assets/js/trip-cost-calculator.js?v=20261221tcc1"></script>
+</body>
+</html>
