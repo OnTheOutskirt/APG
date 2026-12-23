@@ -359,7 +359,7 @@ function pageShell({
   mainHtml,
   canonicalPath,
 }) {
-  const cssV = "20261223insights3";
+  const cssV = "20261223insights4";
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -515,7 +515,6 @@ async function main() {
       <div class="ia-hero__inner">
         <p class="ia-eyebrow"><a href="../">Insights</a><span aria-hidden="true"> / </span>${escHtml(category)}</p>
         <h1 id="ia-title">${escHtml(title)}</h1>
-        <p class="ia-excerpt">${escHtml(excerpt)}</p>
         <p class="ia-meta">${formatByline(author, post.date)}</p>
       </div>
     </section>
