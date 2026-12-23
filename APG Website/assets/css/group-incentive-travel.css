@@ -89,7 +89,7 @@ body.is-design-a.git-page {
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: min(88vh, 820px);
+  min-height: min(62vh, 580px);
   overflow: hidden;
   background: #142c40;
   color: #faf9f6;
@@ -127,19 +127,25 @@ body.is-design-a.git-page {
   z-index: 2;
   width: min(1280px, calc(100% - 80px));
   margin: 0 auto;
-  padding: 160px 0 72px;
+  padding: 132px 0 52px;
 }
 
 .git-hero h1 {
   margin: 0;
-  max-width: 12ch;
+  max-width: none;
   color: #faf9f6;
   font-family: var(--da-heading);
   font-weight: 400;
-  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+  font-size: clamp(2.35rem, 4.4vw, 3.85rem);
   line-height: 0.94;
   letter-spacing: 0.03em;
   text-transform: uppercase;
+}
+
+@media (min-width: 981px) {
+  .git-hero h1 {
+    white-space: nowrap;
+  }
 }
 
 .git-hero__lead {
@@ -165,9 +171,11 @@ body.is-design-a.git-page {
 .git-intro__inner,
 .git-programs__inner,
 .git-approach__inner,
+.git-included__inner,
 .git-stats__inner,
 .git-featured__inner,
-.git-resources__inner {
+.git-resources__inner,
+.git-faq__inner {
   width: min(1280px, calc(100% - 80px));
   margin: 0 auto;
 }
@@ -182,7 +190,9 @@ body.is-design-a.git-page {
 .git-intro h2,
 .git-programs h2,
 .git-approach h2,
-.git-featured h2 {
+.git-included h2,
+.git-featured h2,
+.git-faq h2 {
   margin: 0;
   color: #142c40;
   font-size: clamp(2.15rem, 3.2vw, 3.05rem);
@@ -242,6 +252,7 @@ body.is-design-a.git-page {
   margin: 0;
   padding: 0;
   border-top: 1px solid rgba(20, 44, 64, 0.12);
+  border-bottom: 1px solid rgba(20, 44, 64, 0.12);
 }
 
 .git-programs__list li {
@@ -252,9 +263,9 @@ body.is-design-a.git-page {
   border-right: 1px solid rgba(20, 44, 64, 0.12);
 }
 
-.git-programs__list li:last-child {
-  grid-column: 1 / -1;
-  border-right: 0;
+.git-programs__list li:last-child,
+.git-programs__list li:nth-last-child(2):nth-child(odd) {
+  border-bottom: 0;
 }
 
 .git-program {
@@ -373,6 +384,64 @@ body.is-design-a.git-page {
 }
 
 .git-approach p {
+  margin: 0;
+  max-width: 22rem;
+  color: #3d3d3d;
+  font-family: var(--da-sans);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+/* Included program management */
+
+.git-included {
+  background: #fff;
+  padding: 88px 0 92px;
+}
+
+.git-included__intro {
+  max-width: 42rem;
+  margin-bottom: 40px;
+}
+
+.git-included__intro p:not(.git-eyebrow) {
+  margin: 16px 0 0;
+  color: #3d3d3d;
+  font-family: var(--da-sans);
+  font-size: 1.06rem;
+  line-height: 1.58;
+}
+
+.git-included__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(20, 44, 64, 0.12);
+}
+
+.git-included__list li {
+  padding: 28px 28px 28px 0;
+  border-bottom: 1px solid rgba(20, 44, 64, 0.12);
+}
+
+.git-included__list li:nth-child(3n + 2),
+.git-included__list li:nth-child(3n + 3) {
+  padding-left: 28px;
+  border-left: 1px solid rgba(20, 44, 64, 0.12);
+}
+
+.git-included h3 {
+  margin: 0 0 10px;
+  color: #142c40;
+  font-size: 1.45rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.git-included__list p {
   margin: 0;
   max-width: 22rem;
   color: #3d3d3d;
@@ -593,6 +662,78 @@ body.is-design-a.git-page {
   margin-top: auto;
 }
 
+/* FAQ */
+
+.git-faq {
+  background: #faf9f6;
+  padding: 80px 0 88px;
+}
+
+.git-faq__intro {
+  max-width: 40rem;
+  margin-bottom: 32px;
+}
+
+.git-faq__list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgba(20, 44, 64, 0.12);
+}
+
+.git-faq details {
+  border-bottom: 1px solid rgba(20, 44, 64, 0.12);
+}
+
+.git-faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  color: #142c40;
+  font-family: var(--da-sans);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.git-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.git-faq summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: #142c40;
+  font-weight: 500;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.git-faq details[open] summary::after {
+  content: "-";
+}
+
+.git-faq summary:focus-visible {
+  outline: 2px solid #142c40;
+  outline-offset: 4px;
+}
+
+.git-faq details p {
+  margin: 0 0 22px;
+  max-width: 46rem;
+  color: #3d3d3d;
+  font-family: var(--da-sans);
+  font-size: 1.02rem;
+  line-height: 1.58;
+}
+
+.git-faq details a {
+  color: #142c40;
+}
+
 .git-close .da-close__media img {
   object-position: center 42%;
 }
@@ -602,23 +743,27 @@ body.is-design-a.git-page {
   .git-intro__inner,
   .git-programs__inner,
   .git-approach__inner,
+  .git-included__inner,
   .git-stats__inner,
   .git-featured__inner,
-  .git-resources__inner {
+  .git-resources__inner,
+  .git-faq__inner {
     width: min(1280px, calc(100% - 40px));
   }
 
   .git-hero {
-    min-height: min(82vh, 720px);
+    min-height: min(58vh, 520px);
   }
 
   .git-hero__copy {
-    padding: 132px 0 56px;
+    padding: 120px 0 44px;
   }
 
   .git-intro,
   .git-programs,
-  .git-approach {
+  .git-approach,
+  .git-included,
+  .git-faq {
     padding: 72px 0;
   }
 
@@ -640,13 +785,20 @@ body.is-design-a.git-page {
     border-right: 0;
   }
 
-  .git-programs__list li:last-child {
-    grid-column: auto;
-  }
-
   .git-program,
   .git-programs__list li:nth-child(even) .git-program {
     padding: 24px 0;
+  }
+
+  .git-included__list {
+    grid-template-columns: 1fr;
+  }
+
+  .git-included__list li,
+  .git-included__list li:nth-child(3n + 2),
+  .git-included__list li:nth-child(3n + 3) {
+    padding: 22px 0;
+    border-left: 0;
   }
 
   .git-approach__steps {
@@ -696,19 +848,22 @@ body.is-design-a.git-page {
   .git-intro__inner,
   .git-programs__inner,
   .git-approach__inner,
+  .git-included__inner,
   .git-stats__inner,
   .git-featured__inner,
-  .git-resources__inner {
+  .git-resources__inner,
+  .git-faq__inner {
     width: min(1280px, calc(100% - 32px));
   }
 
   .git-hero__copy {
-    padding: 118px 0 44px;
+    padding: 112px 0 40px;
   }
 
   .git-hero h1 {
     max-width: none;
-    font-size: 2.55rem;
+    font-size: clamp(1.85rem, 8.4vw, 2.35rem);
+    white-space: nowrap;
   }
 
   .git-hero__lead,
@@ -720,7 +875,9 @@ body.is-design-a.git-page {
   .git-intro h2,
   .git-programs h2,
   .git-approach h2,
-  .git-featured h2 {
+  .git-included h2,
+  .git-featured h2,
+  .git-faq h2 {
     font-size: 2.05rem;
   }
 
