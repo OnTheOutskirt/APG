@@ -542,6 +542,13 @@ body.is-design-a.git-page {
   padding: 72px 0 76px;
 }
 
+.git-calculator__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(260px, 0.82fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
 .git-calculator .git-eyebrow {
   margin: 0 0 12px;
   color: rgba(250, 249, 246, 0.72);
@@ -555,7 +562,7 @@ body.is-design-a.git-page {
   line-height: 0.96;
 }
 
-.git-calculator p:not(.git-eyebrow) {
+.git-calculator__copy p:not(.git-eyebrow) {
   margin: 0 0 26px;
   max-width: 38rem;
   color: rgba(250, 249, 246, 0.88);
@@ -575,6 +582,86 @@ body.is-design-a.git-page {
   color: #142c40;
 }
 
+.git-calculator__visual {
+  position: relative;
+  min-height: 320px;
+}
+
+.git-calculator__photo {
+  margin: 0 48px 28px 0;
+  overflow: hidden;
+  background: #0d1f2e;
+  aspect-ratio: 4 / 5;
+}
+
+.git-calculator__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.git-calculator__card {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(248px, calc(100% - 24px));
+  padding: 20px 20px 18px;
+  background: #faf9f6;
+  color: #142c40;
+  box-shadow: 0 18px 40px rgba(8, 18, 28, 0.28);
+}
+
+.git-calculator__card-kicker {
+  margin: 0 0 14px;
+  color: rgba(20, 44, 64, 0.62);
+  font-family: var(--da-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.git-calculator__card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.git-calculator__card-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(20, 44, 64, 0.12);
+}
+
+.git-calculator__card-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.git-calculator__card-list span {
+  color: rgba(20, 44, 64, 0.68);
+  font-family: var(--da-sans);
+  font-size: 0.86rem;
+  line-height: 1.3;
+}
+
+.git-calculator__card-list strong {
+  color: #142c40;
+  font-family: var(--da-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
 /* Articles */
 
 .git-articles {
@@ -583,22 +670,26 @@ body.is-design-a.git-page {
 }
 
 .git-articles__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
   margin-bottom: 36px;
 }
 
-.git-articles__grid {
+.git-articles__list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 20px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .git-article {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) minmax(0, 1fr);
+  min-height: 100%;
   color: inherit;
   text-decoration: none;
   background: #fff;
@@ -613,7 +704,7 @@ body.is-design-a.git-page {
 .git-article__media {
   display: block;
   overflow: hidden;
-  aspect-ratio: 16 / 10;
+  min-height: 180px;
   background: #142c40;
 }
 
@@ -631,12 +722,35 @@ body.is-design-a.git-page {
   transform: scale(1.04);
 }
 
+.git-article__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 22px 28px 24px;
+}
+
+.git-article__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem;
+  margin: 0 0 10px;
+  color: rgba(20, 44, 64, 0.55);
+  font-family: var(--da-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
 .git-article__title {
   display: block;
-  margin: 18px 20px 0;
+  margin: 0;
   color: #142c40;
   font-family: var(--da-heading);
-  font-size: clamp(1.28rem, 1.6vw, 1.5rem);
+  font-size: clamp(1.28rem, 1.6vw, 1.62rem);
   font-weight: 400;
   letter-spacing: 0.03em;
   line-height: 1.08;
@@ -645,19 +759,53 @@ body.is-design-a.git-page {
 
 .git-article__excerpt {
   display: -webkit-box;
-  margin: 12px 20px 22px;
+  margin: 12px 0 0;
   color: rgba(38, 38, 38, 0.78);
   font-family: var(--da-sans);
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   line-height: 1.5;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
+.git-article__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  color: #142c40;
+  font-family: var(--da-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.git-article__cta::after {
+  content: "";
+  width: 14px;
+  height: 10px;
+  flex: 0 0 auto;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M0 5h13.2M10.1 1.2 14.8 5l-4.7 3.8' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M0 5h13.2M10.1 1.2 14.8 5l-4.7 3.8' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.28s ease;
+}
+
 .git-article:hover .git-article__title,
-.git-article:focus-visible .git-article__title {
+.git-article:focus-visible .git-article__title,
+.git-article:hover .git-article__cta,
+.git-article:focus-visible .git-article__cta {
   opacity: 0.72;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .git-article:hover .git-article__cta::after,
+  .git-article:focus-visible .git-article__cta::after {
+    transform: translateX(3px);
+  }
 }
 
 /* FAQ */
@@ -766,9 +914,20 @@ body.is-design-a.git-page {
     padding: 72px 0;
   }
 
-  .git-intro__inner {
+  .git-intro__inner,
+  .git-calculator__inner {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  .git-calculator__visual {
+    width: min(420px, 100%);
+    margin: 0 auto;
+    min-height: 0;
+  }
+
+  .git-calculator__photo {
+    margin: 0 36px 24px 0;
   }
 
   .git-intro__media {
@@ -820,9 +979,12 @@ body.is-design-a.git-page {
     gap: 28px 14px;
   }
 
-  .git-articles__grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .git-article {
+    grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+  }
+
+  .git-article__copy {
+    padding: 18px 20px 20px;
   }
 
   .git-quote {
@@ -868,6 +1030,28 @@ body.is-design-a.git-page {
   .git-faq h2 {
     font-size: 2.05rem;
   }
+
+  .git-calculator__photo {
+    margin: 0 20px 20px 0;
+  }
+
+  .git-calculator__card {
+    width: min(220px, calc(100% - 12px));
+    padding: 16px 16px 14px;
+  }
+
+  .git-article {
+    grid-template-columns: 1fr;
+  }
+
+  .git-article__media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .git-article__copy {
+    padding: 18px 18px 20px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -875,7 +1059,8 @@ body.is-design-a.git-page {
   .git-program::after,
   .git-featured .da-exp__arrow,
   .git-featured .da-exp__media img,
-  .git-article__media img {
+  .git-article__media img,
+  .git-article__cta::after {
     transition: none;
   }
 }

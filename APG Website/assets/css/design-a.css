@@ -1864,7 +1864,7 @@ body.is-design-a .da-footer__socials svg {
 
 body.is-design-a .da-footer__nav {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(188px, 1.2fr);
   gap: 28px 32px;
 }
 
@@ -1922,13 +1922,13 @@ body.is-design-a .da-footer__col--cta {
 
 body.is-design-a .da-footer__cta-lead {
   margin: 0 0 16px;
-  max-width: 100%;
+  max-width: 12.4em;
   color: #fff;
   font-family: var(--da-sans);
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 400;
   letter-spacing: 0.01em;
-  line-height: 1.25;
+  line-height: 1.28;
 }
 
 body.is-design-a .da-footer__cta {
@@ -2082,7 +2082,8 @@ body.is-design-a .da-footer__credit a:hover {
   }
 
   body.is-design-a .da-footer__cta-lead {
-    max-width: none;
+    max-width: 16em;
+    font-size: 18px;
   }
 
   body.is-design-a .da-footer__cta {
