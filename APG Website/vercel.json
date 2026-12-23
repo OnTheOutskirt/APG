@@ -2,8 +2,18 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/programs/presidents-club-trips/",
+      "destination": "/group-incentive-travel/presidents-club/",
+      "statusCode": 301
+    },
+    {
       "source": "/programs/presidents-club-trips",
       "destination": "/group-incentive-travel/presidents-club/",
+      "statusCode": 301
+    },
+    {
+      "source": "/programs/sales-incentive-travel/",
+      "destination": "/group-incentive-travel/sales-incentives/",
       "statusCode": 301
     },
     {
@@ -12,8 +22,18 @@
       "statusCode": 301
     },
     {
+      "source": "/programs/employee-recognition-trips/",
+      "destination": "/group-incentive-travel/employee-recognition/",
+      "statusCode": 301
+    },
+    {
       "source": "/programs/employee-recognition-trips",
       "destination": "/group-incentive-travel/employee-recognition/",
+      "statusCode": 301
+    },
+    {
+      "source": "/programs/customer-loyalty-channel-incentives/",
+      "destination": "/group-incentive-travel/customer-loyalty/",
       "statusCode": 301
     },
     {
@@ -22,8 +42,18 @@
       "statusCode": 301
     },
     {
+      "source": "/programs/executive-retreats-leadership-trips/",
+      "destination": "/meetings-and-events/executive-retreats/",
+      "statusCode": 301
+    },
+    {
       "source": "/programs/executive-retreats-leadership-trips",
       "destination": "/meetings-and-events/executive-retreats/",
+      "statusCode": 301
+    },
+    {
+      "source": "/programs/corporate-incentive-travel/",
+      "destination": "/group-incentive-travel/",
       "statusCode": 301
     },
     {
@@ -32,8 +62,18 @@
       "statusCode": 301
     },
     {
+      "source": "/programs/top-performer-incentive-trips/",
+      "destination": "/group-incentive-travel/presidents-club/",
+      "statusCode": 301
+    },
+    {
       "source": "/programs/top-performer-incentive-trips",
       "destination": "/group-incentive-travel/presidents-club/",
+      "statusCode": 301
+    },
+    {
+      "source": "/programs/vip-client-experience-trips/",
+      "destination": "/group-incentive-travel/customer-loyalty/",
       "statusCode": 301
     },
     {
@@ -42,8 +82,18 @@
       "statusCode": 301
     },
     {
+      "source": "/programs/sports-incentive-program/",
+      "destination": "/away-games-travel/",
+      "statusCode": 301
+    },
+    {
       "source": "/programs/sports-incentive-program",
       "destination": "/away-games-travel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/programs/",
+      "destination": "/what-we-do/",
       "statusCode": 301
     },
     {
@@ -51,10 +101,19 @@
       "destination": "/what-we-do/",
       "statusCode": 301
     },
-
+    {
+      "source": "/services/group-incentive-travel/",
+      "destination": "/group-incentive-travel/",
+      "statusCode": 301
+    },
     {
       "source": "/services/group-incentive-travel",
       "destination": "/group-incentive-travel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/conferences-meetings-events/",
+      "destination": "/meetings-and-events/",
       "statusCode": 301
     },
     {
@@ -63,8 +122,18 @@
       "statusCode": 301
     },
     {
+      "source": "/services/affinity-association-travel/",
+      "destination": "/affinity-association-travel/",
+      "statusCode": 301
+    },
+    {
       "source": "/services/affinity-association-travel",
       "destination": "/affinity-association-travel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/",
+      "destination": "/what-we-do/",
       "statusCode": 301
     },
     {
@@ -72,15 +141,28 @@
       "destination": "/what-we-do/",
       "statusCode": 301
     },
-
+    {
+      "source": "/plan-a-program/",
+      "destination": "/create-an-experience/",
+      "statusCode": 301
+    },
     {
       "source": "/plan-a-program",
       "destination": "/create-an-experience/",
       "statusCode": 301
     },
-
+    {
+      "source": "/case-studies/driving-alignment-through-transparency-and-partnership/",
+      "destination": "/what-we-do/",
+      "statusCode": 301
+    },
     {
       "source": "/case-studies/driving-alignment-through-transparency-and-partnership",
+      "destination": "/what-we-do/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/protecting-the-experience-through-proactive-execution/",
       "destination": "/what-we-do/",
       "statusCode": 301
     },
@@ -90,7 +172,17 @@
       "statusCode": 301
     },
     {
+      "source": "/case-studies/creating-distinct-experiences-in-familiar-destinations/",
+      "destination": "/what-we-do/",
+      "statusCode": 301
+    },
+    {
       "source": "/case-studies/creating-distinct-experiences-in-familiar-destinations",
+      "destination": "/what-we-do/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/creating-a-special-feeling-through-connection-and-intentional-design/",
       "destination": "/what-we-do/",
       "statusCode": 301
     },
@@ -100,7 +192,17 @@
       "statusCode": 301
     },
     {
+      "source": "/case-studies/navigating-unplanned-circumstances-with-calm-precision-and-partnership/",
+      "destination": "/what-we-do/",
+      "statusCode": 301
+    },
+    {
       "source": "/case-studies/navigating-unplanned-circumstances-with-calm-precision-and-partnership",
+      "destination": "/what-we-do/",
+      "statusCode": 301
+    },
+    {
+      "source": "/case-studies/elevating-sales-culture-through-incentive-travel/",
       "destination": "/what-we-do/",
       "statusCode": 301
     },
@@ -110,14 +212,28 @@
       "statusCode": 301
     },
     {
+      "source": "/case-studies/",
+      "destination": "/what-we-do/",
+      "statusCode": 301
+    },
+    {
       "source": "/case-studies",
       "destination": "/what-we-do/",
       "statusCode": 301
     },
-
+    {
+      "source": "/faq/",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
     {
       "source": "/faq",
       "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/client-testimonials/",
+      "destination": "/",
       "statusCode": 301
     },
     {
@@ -126,8 +242,18 @@
       "statusCode": 301
     },
     {
+      "source": "/program-gallery/",
+      "destination": "/experiences/",
+      "statusCode": 301
+    },
+    {
       "source": "/program-gallery",
       "destination": "/experiences/",
+      "statusCode": 301
+    },
+    {
+      "source": "/the-ascent-difference/",
+      "destination": "/what-we-do/",
       "statusCode": 301
     },
     {
@@ -136,8 +262,18 @@
       "statusCode": 301
     },
     {
+      "source": "/our-team/",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
       "source": "/our-team",
       "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/our-process/",
+      "destination": "/what-we-do/",
       "statusCode": 301
     },
     {
@@ -146,14 +282,28 @@
       "statusCode": 301
     },
     {
+      "source": "/industries/",
+      "destination": "/what-we-do/",
+      "statusCode": 301
+    },
+    {
       "source": "/industries",
       "destination": "/what-we-do/",
       "statusCode": 301
     },
-
+    {
+      "source": "/what-is-a-sales-incentive-program/",
+      "destination": "/insights-hub/what-is-a-sales-incentive-program/",
+      "statusCode": 301
+    },
     {
       "source": "/what-is-a-sales-incentive-program",
       "destination": "/insights-hub/what-is-a-sales-incentive-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-to-build-a-budget-for-your-group-incentive-travel-program/",
+      "destination": "/insights-hub/how-to-build-a-budget-for-your-group-incentive-travel-program/",
       "statusCode": 301
     },
     {
@@ -162,8 +312,18 @@
       "statusCode": 301
     },
     {
+      "source": "/incentive-travel-outperforms-cash-as-an-employee-reward-across-generations/",
+      "destination": "/insights-hub/incentive-travel-outperforms-cash-as-an-employee-reward-across-generations/",
+      "statusCode": 301
+    },
+    {
       "source": "/incentive-travel-outperforms-cash-as-an-employee-reward-across-generations",
       "destination": "/insights-hub/incentive-travel-outperforms-cash-as-an-employee-reward-across-generations/",
+      "statusCode": 301
+    },
+    {
+      "source": "/creating-high-impact-incentive-travel-programs-around-sporting-events/",
+      "destination": "/insights-hub/creating-high-impact-incentive-travel-programs-around-sporting-events/",
       "statusCode": 301
     },
     {
@@ -172,8 +332,18 @@
       "statusCode": 301
     },
     {
+      "source": "/celebrating-25-years-of-ascent-performance-group/",
+      "destination": "/insights-hub/celebrating-25-years-of-ascent-performance-group/",
+      "statusCode": 301
+    },
+    {
       "source": "/celebrating-25-years-of-ascent-performance-group",
       "destination": "/insights-hub/celebrating-25-years-of-ascent-performance-group/",
+      "statusCode": 301
+    },
+    {
+      "source": "/top-incentive-travel-destinations-2025/",
+      "destination": "/insights-hub/top-incentive-travel-destinations-2025/",
       "statusCode": 301
     },
     {
@@ -182,8 +352,18 @@
       "statusCode": 301
     },
     {
+      "source": "/5-key-features-of-a-successful-business-conference/",
+      "destination": "/insights-hub/5-key-features-of-a-successful-business-conference/",
+      "statusCode": 301
+    },
+    {
       "source": "/5-key-features-of-a-successful-business-conference",
       "destination": "/insights-hub/5-key-features-of-a-successful-business-conference/",
+      "statusCode": 301
+    },
+    {
+      "source": "/irf-survey-reveals-incentive-winners-preferred-destinations-travel-program-elements/",
+      "destination": "/insights-hub/irf-survey-reveals-incentive-winners-preferred-destinations-travel-program-elements/",
       "statusCode": 301
     },
     {
@@ -192,8 +372,18 @@
       "statusCode": 301
     },
     {
+      "source": "/gen-z-incentive-travel-trends-tricks/",
+      "destination": "/insights-hub/gen-z-incentive-travel-trends-tricks/",
+      "statusCode": 301
+    },
+    {
       "source": "/gen-z-incentive-travel-trends-tricks",
       "destination": "/insights-hub/gen-z-incentive-travel-trends-tricks/",
+      "statusCode": 301
+    },
+    {
+      "source": "/unlocking-success-the-many-benefits-of-incentive-travel-programs-for-insurance-companies/",
+      "destination": "/insights-hub/unlocking-success-the-many-benefits-of-incentive-travel-programs-for-insurance-companies/",
       "statusCode": 301
     },
     {
@@ -202,8 +392,18 @@
       "statusCode": 301
     },
     {
+      "source": "/host-a-corporate-golf-event/",
+      "destination": "/insights-hub/host-a-corporate-golf-event/",
+      "statusCode": 301
+    },
+    {
       "source": "/host-a-corporate-golf-event",
       "destination": "/insights-hub/host-a-corporate-golf-event/",
+      "statusCode": 301
+    },
+    {
+      "source": "/incentive-travel-improves-the-bottom-line/",
+      "destination": "/insights-hub/incentive-travel-improves-the-bottom-line/",
       "statusCode": 301
     },
     {
@@ -212,8 +412,18 @@
       "statusCode": 301
     },
     {
+      "source": "/u-s-businesses-spend-176-billion-on-incentives-recognition-rewards-incentive-travel-and-corporate-gifting-new-incentive-market-study-shows/",
+      "destination": "/insights-hub/u-s-businesses-spend-176-billion-on-incentives-recognition-rewards-incentive-travel-and-corporate-gifting-new-incentive-market-study-shows/",
+      "statusCode": 301
+    },
+    {
       "source": "/u-s-businesses-spend-176-billion-on-incentives-recognition-rewards-incentive-travel-and-corporate-gifting-new-incentive-market-study-shows",
       "destination": "/insights-hub/u-s-businesses-spend-176-billion-on-incentives-recognition-rewards-incentive-travel-and-corporate-gifting-new-incentive-market-study-shows/",
+      "statusCode": 301
+    },
+    {
+      "source": "/creating-high-performing-sales-cultures-through-curated-incentive-travel-experiences/",
+      "destination": "/insights-hub/creating-high-performing-sales-cultures-through-curated-incentive-travel-experiences/",
       "statusCode": 301
     },
     {
@@ -222,8 +432,18 @@
       "statusCode": 301
     },
     {
+      "source": "/creating-your-incentive-travel-strategy-the-ins-and-outs-of-developing-a-rewarding-travel-program-for-your-employees/",
+      "destination": "/insights-hub/creating-your-incentive-travel-strategy-the-ins-and-outs-of-developing-a-rewarding-travel-program-for-your-employees/",
+      "statusCode": 301
+    },
+    {
       "source": "/creating-your-incentive-travel-strategy-the-ins-and-outs-of-developing-a-rewarding-travel-program-for-your-employees",
       "destination": "/insights-hub/creating-your-incentive-travel-strategy-the-ins-and-outs-of-developing-a-rewarding-travel-program-for-your-employees/",
+      "statusCode": 301
+    },
+    {
+      "source": "/can-incentive-travel-rewards-increase-sales/",
+      "destination": "/insights-hub/can-incentive-travel-rewards-increase-sales/",
       "statusCode": 301
     },
     {
@@ -232,8 +452,18 @@
       "statusCode": 301
     },
     {
+      "source": "/benefits-of-a-motivated-employee-in-the-workplace/",
+      "destination": "/insights-hub/benefits-of-a-motivated-employee-in-the-workplace/",
+      "statusCode": 301
+    },
+    {
       "source": "/benefits-of-a-motivated-employee-in-the-workplace",
       "destination": "/insights-hub/benefits-of-a-motivated-employee-in-the-workplace/",
+      "statusCode": 301
+    },
+    {
+      "source": "/employee-motivation-5-european-destinations-that-deliver/",
+      "destination": "/insights-hub/employee-motivation-5-european-destinations-that-deliver/",
       "statusCode": 301
     },
     {
@@ -242,8 +472,18 @@
       "statusCode": 301
     },
     {
+      "source": "/presidents-clubs-do-they-work/",
+      "destination": "/insights-hub/presidents-clubs-do-they-work/",
+      "statusCode": 301
+    },
+    {
       "source": "/presidents-clubs-do-they-work",
       "destination": "/insights-hub/presidents-clubs-do-they-work/",
+      "statusCode": 301
+    },
+    {
+      "source": "/recognize-your-top-talent-with-high-quality-travel-vouchers/",
+      "destination": "/insights-hub/recognize-your-top-talent-with-high-quality-travel-vouchers/",
       "statusCode": 301
     },
     {
@@ -252,8 +492,18 @@
       "statusCode": 301
     },
     {
+      "source": "/incentive-travel-programs-top-the-list-for-employee-rewards-recognition/",
+      "destination": "/insights-hub/incentive-travel-programs-top-the-list-for-employee-rewards-recognition/",
+      "statusCode": 301
+    },
+    {
       "source": "/incentive-travel-programs-top-the-list-for-employee-rewards-recognition",
       "destination": "/insights-hub/incentive-travel-programs-top-the-list-for-employee-rewards-recognition/",
+      "statusCode": 301
+    },
+    {
+      "source": "/most-enviable-work-perks/",
+      "destination": "/insights-hub/most-enviable-work-perks/",
       "statusCode": 301
     },
     {
@@ -262,8 +512,18 @@
       "statusCode": 301
     },
     {
+      "source": "/create-an-association-travel-program/",
+      "destination": "/insights-hub/create-an-association-travel-program/",
+      "statusCode": 301
+    },
+    {
       "source": "/create-an-association-travel-program",
       "destination": "/insights-hub/create-an-association-travel-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/the-importance-of-in-person-meetings/",
+      "destination": "/insights-hub/the-importance-of-in-person-meetings/",
       "statusCode": 301
     },
     {
@@ -272,8 +532,18 @@
       "statusCode": 301
     },
     {
+      "source": "/wellness-travel-is-on-the-rise/",
+      "destination": "/insights-hub/wellness-travel-is-on-the-rise/",
+      "statusCode": 301
+    },
+    {
       "source": "/wellness-travel-is-on-the-rise",
       "destination": "/insights-hub/wellness-travel-is-on-the-rise/",
+      "statusCode": 301
+    },
+    {
+      "source": "/exotic-locations-among-emerging-incentive-destinations/",
+      "destination": "/insights-hub/exotic-locations-among-emerging-incentive-destinations/",
       "statusCode": 301
     },
     {
@@ -282,8 +552,18 @@
       "statusCode": 301
     },
     {
+      "source": "/incentive-travel-increases-media-sales/",
+      "destination": "/insights-hub/incentive-travel-increases-media-sales/",
+      "statusCode": 301
+    },
+    {
       "source": "/incentive-travel-increases-media-sales",
       "destination": "/insights-hub/incentive-travel-increases-media-sales/",
+      "statusCode": 301
+    },
+    {
+      "source": "/group-travel-to-cuba/",
+      "destination": "/insights-hub/group-travel-to-cuba/",
       "statusCode": 301
     },
     {
