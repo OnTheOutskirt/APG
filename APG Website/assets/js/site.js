@@ -460,7 +460,8 @@
   }
 })();
 
-/* Subtle entrance reveals for sections as they enter the viewport. */
+/* Subtle entrance reveals for content as sections enter the viewport.
+   Section backgrounds stay painted so scrolling never opens blank gaps. */
 (function () {
   var reduceMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (reduceMotionMq.matches || !("IntersectionObserver" in window)) return;
@@ -474,6 +475,20 @@
       return true;
     }
     return /(^|\s)[\w-]*hero(\s|$)/.test(el.className);
+  }
+
+  function isDecorative(el) {
+    if (!el || el.nodeType !== 1) return true;
+    if (el.getAttribute("aria-hidden") === "true") return true;
+    var cls = typeof el.className === "string" ? el.className : "";
+    return /(^|\s)[\w-]*__(media|wash)(\s|$)/.test(cls);
+  }
+
+  function markRevealItems(section) {
+    Array.prototype.forEach.call(section.children, function (child) {
+      if (isDecorative(child)) return;
+      child.classList.add("reveal-item");
+    });
   }
 
   function initReveals() {
@@ -521,6 +536,7 @@
     );
 
     nodes.forEach(function (el) {
+      markRevealItems(el);
       el.classList.add("is-reveal");
       observer.observe(el);
       revealIfInView(el);

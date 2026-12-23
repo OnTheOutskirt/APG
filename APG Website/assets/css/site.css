@@ -1714,12 +1714,12 @@ body.is-home .site-footer {
   }
 }
 
-/* Site-wide entrance motion. JS adds .has-reveal / .is-reveal so content
-   stays visible when scripting is unavailable. */
+/* Site-wide entrance motion. JS adds .has-reveal / .reveal-item so content
+   stays visible when scripting is unavailable. Section backgrounds stay put. */
 @keyframes apg-rise-in {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
@@ -1744,91 +1744,17 @@ body.is-home .site-footer {
   }
 }
 
-html.has-reveal .is-reveal {
+html.has-reveal .reveal-item {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity 0.75s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 0.61, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0s);
+    opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-html.has-reveal .is-reveal.is-visible {
+html.has-reveal .is-reveal.is-visible .reveal-item {
   opacity: 1;
   transform: none;
-}
-
-html.has-reveal .is-reveal.is-visible .ih-card,
-html.has-reveal .is-reveal.is-visible .exp-grid > li,
-html.has-reveal .is-reveal.is-visible .about-team__list > li,
-html.has-reveal .is-reveal.is-visible .about-diff__list > li,
-html.has-reveal .is-reveal.is-visible .wwd-stats__list > li,
-html.has-reveal .is-reveal.is-visible .wwd-capabilities__list > li,
-html.has-reveal .is-reveal.is-visible .wwd-offer,
-html.has-reveal .is-reveal.is-visible .wwd-difference__list > li,
-html.has-reveal .is-reveal.is-visible .git-program,
-html.has-reveal .is-reveal.is-visible .git-stats__list > li,
-html.has-reveal .is-reveal.is-visible .git-approach__steps > li,
-html.has-reveal .is-reveal.is-visible .git-featured__grid > li {
-  animation: apg-rise-in 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-}
-
-html.has-reveal .is-reveal.is-visible .ih-card:nth-child(1),
-html.has-reveal .is-reveal.is-visible .exp-grid > li:nth-child(1),
-html.has-reveal .is-reveal.is-visible .about-team__list > li:nth-child(1),
-html.has-reveal .is-reveal.is-visible .about-diff__list > li:nth-child(1),
-html.has-reveal .is-reveal.is-visible .wwd-stats__list > li:nth-child(1),
-html.has-reveal .is-reveal.is-visible .wwd-capabilities__list > li:nth-child(1),
-html.has-reveal .is-reveal.is-visible .wwd-offer:nth-of-type(1),
-html.has-reveal .is-reveal.is-visible .wwd-difference__list > li:nth-child(1),
-html.has-reveal .is-reveal.is-visible .git-programs__list > li:nth-child(1) .git-program,
-html.has-reveal .is-reveal.is-visible .git-stats__list > li:nth-child(1),
-html.has-reveal .is-reveal.is-visible .git-approach__steps > li:nth-child(1),
-html.has-reveal .is-reveal.is-visible .git-featured__grid > li:nth-child(1) {
-  animation-delay: 0.04s;
-}
-
-html.has-reveal .is-reveal.is-visible .ih-card:nth-child(2),
-html.has-reveal .is-reveal.is-visible .exp-grid > li:nth-child(2),
-html.has-reveal .is-reveal.is-visible .about-team__list > li:nth-child(2),
-html.has-reveal .is-reveal.is-visible .about-diff__list > li:nth-child(2),
-html.has-reveal .is-reveal.is-visible .wwd-stats__list > li:nth-child(2),
-html.has-reveal .is-reveal.is-visible .wwd-capabilities__list > li:nth-child(2),
-html.has-reveal .is-reveal.is-visible .wwd-offer:nth-of-type(2),
-html.has-reveal .is-reveal.is-visible .wwd-difference__list > li:nth-child(2),
-html.has-reveal .is-reveal.is-visible .git-programs__list > li:nth-child(2) .git-program,
-html.has-reveal .is-reveal.is-visible .git-stats__list > li:nth-child(2),
-html.has-reveal .is-reveal.is-visible .git-approach__steps > li:nth-child(2),
-html.has-reveal .is-reveal.is-visible .git-featured__grid > li:nth-child(2) {
-  animation-delay: 0.1s;
-}
-
-html.has-reveal .is-reveal.is-visible .ih-card:nth-child(3),
-html.has-reveal .is-reveal.is-visible .exp-grid > li:nth-child(3),
-html.has-reveal .is-reveal.is-visible .about-team__list > li:nth-child(3),
-html.has-reveal .is-reveal.is-visible .about-diff__list > li:nth-child(3),
-html.has-reveal .is-reveal.is-visible .wwd-stats__list > li:nth-child(3),
-html.has-reveal .is-reveal.is-visible .wwd-capabilities__list > li:nth-child(3),
-html.has-reveal .is-reveal.is-visible .wwd-offer:nth-of-type(3),
-html.has-reveal .is-reveal.is-visible .wwd-difference__list > li:nth-child(3),
-html.has-reveal .is-reveal.is-visible .git-programs__list > li:nth-child(3) .git-program,
-html.has-reveal .is-reveal.is-visible .git-stats__list > li:nth-child(3),
-html.has-reveal .is-reveal.is-visible .git-approach__steps > li:nth-child(3),
-html.has-reveal .is-reveal.is-visible .git-featured__grid > li:nth-child(3) {
-  animation-delay: 0.16s;
-}
-
-html.has-reveal .is-reveal.is-visible .ih-card:nth-child(n + 4),
-html.has-reveal .is-reveal.is-visible .exp-grid > li:nth-child(n + 4),
-html.has-reveal .is-reveal.is-visible .about-team__list > li:nth-child(n + 4),
-html.has-reveal .is-reveal.is-visible .about-diff__list > li:nth-child(n + 4),
-html.has-reveal .is-reveal.is-visible .wwd-stats__list > li:nth-child(n + 4),
-html.has-reveal .is-reveal.is-visible .wwd-capabilities__list > li:nth-child(n + 4),
-html.has-reveal .is-reveal.is-visible .wwd-difference__list > li:nth-child(n + 4),
-html.has-reveal .is-reveal.is-visible .git-programs__list > li:nth-child(n + 4) .git-program,
-html.has-reveal .is-reveal.is-visible .git-stats__list > li:nth-child(n + 4),
-html.has-reveal .is-reveal.is-visible .git-featured__grid > li:nth-child(n + 4) {
-  animation-delay: 0.22s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1844,19 +1770,7 @@ html.has-reveal .is-reveal.is-visible .git-featured__grid > li:nth-child(n + 4) 
   .contact-hero__inner,
   .exp-intro__inner,
   .pp-hero__inner,
-  html.has-reveal .is-reveal,
-  html.has-reveal .is-reveal.is-visible .ih-card,
-  html.has-reveal .is-reveal.is-visible .exp-grid > li,
-  html.has-reveal .is-reveal.is-visible .about-team__list > li,
-  html.has-reveal .is-reveal.is-visible .about-diff__list > li,
-  html.has-reveal .is-reveal.is-visible .wwd-stats__list > li,
-  html.has-reveal .is-reveal.is-visible .wwd-capabilities__list > li,
-  html.has-reveal .is-reveal.is-visible .wwd-offer,
-  html.has-reveal .is-reveal.is-visible .wwd-difference__list > li,
-  html.has-reveal .is-reveal.is-visible .git-program,
-  html.has-reveal .is-reveal.is-visible .git-stats__list > li,
-  html.has-reveal .is-reveal.is-visible .git-approach__steps > li,
-  html.has-reveal .is-reveal.is-visible .git-featured__grid > li {
+  html.has-reveal .reveal-item {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;

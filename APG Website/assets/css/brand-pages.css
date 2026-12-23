@@ -2543,38 +2543,11 @@ body.brand-maa-page .site-footer--maa .da-footer__cta:focus-visible {
 /* Scroll reveal (brand pages only; mirrors homepage is-reveal pattern)       */
 /* -------------------------------------------------------------------------- */
 
-body.brand-agt-page .brand-section.is-reveal,
-body.brand-maa-page .brand-section.is-reveal,
-body.brand-agt-page .brand-close.is-reveal,
-body.brand-maa-page .brand-close.is-reveal,
-body.brand-maa-page .maa-quote.is-reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-body.brand-agt-page .brand-section.is-reveal.is-visible,
-body.brand-maa-page .brand-section.is-reveal.is-visible,
-body.brand-agt-page .brand-close.is-reveal.is-visible,
-body.brand-maa-page .brand-close.is-reveal.is-visible,
-body.brand-maa-page .maa-quote.is-reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
+/* Brand section backgrounds stay painted. Content reveals are handled in site.css. */
 
 @media (prefers-reduced-motion: reduce) {
   .brand-nav::before,
   .brand-nav::after {
-    transition: none;
-  }
-
-  body.brand-agt-page .brand-section.is-reveal,
-  body.brand-maa-page .brand-section.is-reveal,
-  body.brand-agt-page .brand-close.is-reveal,
-  body.brand-maa-page .brand-close.is-reveal,
-  body.brand-maa-page .maa-quote.is-reveal {
-    opacity: 1;
-    transform: none;
     transition: none;
   }
 }

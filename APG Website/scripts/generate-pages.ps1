@@ -40,7 +40,7 @@ $ogDescTag  <meta property="og:type" content="website">
   <link rel="icon" href="${assetRoot}assets/img/favicon-192x192.webp" sizes="192x192" type="image/webp">
   <link rel="apple-touch-icon" href="${assetRoot}assets/img/favicon-180x180.webp">
   <meta name="msapplication-TileImage" content="${assetRoot}assets/img/favicon-270x270.webp">
-  <link rel="stylesheet" href="${assetRoot}assets/css/site.css?v=20261223reveal2">
+  <link rel="stylesheet" href="${assetRoot}assets/css/site.css?v=20261223reveal3">
 </head>
 <body data-root="$assetRoot">
   <div id="site-header"></div>
@@ -49,7 +49,7 @@ $ogDescTag  <meta property="og:type" content="website">
     <p class="page-shell-note">Page architecture placeholder. Content coming soon.</p>
   </main>
   <div id="site-footer"></div>
-  <script src="${assetRoot}assets/js/site.js?v=20261223reveal2"></script>
+  <script src="${assetRoot}assets/js/site.js?v=20261223reveal3"></script>
 </body>
 </html>
 "@

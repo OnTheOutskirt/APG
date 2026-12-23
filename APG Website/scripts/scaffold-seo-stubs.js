@@ -318,7 +318,7 @@ function pageHtml({ title, metaTitle, metaDesc, eyebrow, h2s, assetRoot, parentH
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="${assetRoot}assets/fonts/AlternateGotNo1D-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="${assetRoot}assets/css/site.css?v=20261223reveal2">
+  <link rel="stylesheet" href="${assetRoot}assets/css/site.css?v=20261223reveal3">
   <link rel="stylesheet" href="${assetRoot}assets/css/design-a.css?v=20261221talk1">
   <link rel="stylesheet" href="${assetRoot}assets/css/seo-page.css?v=20261221seo1">
 </head>
@@ -343,7 +343,7 @@ ${sections}
     </section>
   </main>
   <div id="site-footer"></div>
-  <script src="${assetRoot}assets/js/site.js?v=20261223reveal2"></script>
+  <script src="${assetRoot}assets/js/site.js?v=20261223reveal3"></script>
 </body>
 </html>
 `;
