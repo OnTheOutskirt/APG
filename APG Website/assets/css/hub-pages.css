@@ -1,8 +1,16 @@
 /* Service hub pages that share the Group Incentive Travel visual language. */
 
 .hub-page .git-hero h1 {
-  max-width: 16ch;
+  max-width: 100%;
   white-space: normal;
+  text-wrap: balance;
+  font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+}
+
+@media (min-width: 981px) {
+  .hub-page .git-hero h1 {
+    white-space: normal;
+  }
 }
 
 .hub-page.git-page .git-calculator h2,
@@ -148,8 +156,9 @@
 
 @media (max-width: 980px) {
   .hub-page .git-hero h1 {
-    max-width: none;
+    max-width: 100%;
     white-space: normal;
+    font-size: clamp(2.15rem, 4.6vw, 3.05rem);
   }
 
   .meetings-page .git-programs__list {
@@ -185,8 +194,9 @@
 
 @media (max-width: 640px) {
   .hub-page .git-hero h1 {
-    font-size: clamp(1.85rem, 8.2vw, 2.35rem);
+    font-size: clamp(1.7rem, 7.2vw, 2.2rem);
     white-space: normal;
+    text-wrap: balance;
   }
 
   .hub-industries__inner {
