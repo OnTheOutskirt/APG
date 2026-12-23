@@ -380,14 +380,14 @@ function pageShell({
   <link rel="preload" href="${root}assets/fonts/AlternateGotNo1D-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="${root}assets/css/site.css?v=20261223reveal3">
-  <link rel="stylesheet" href="${root}assets/css/design-a.css?v=20261221talk1">
+  <link rel="stylesheet" href="${root}assets/css/design-a.css?v=20261223footer1">
   <link rel="stylesheet" href="${root}assets/css/insights.css?v=${cssV}">
 ${cssExtra || ""}</head>
 <body class="is-design-a ${bodyClass}" data-root="${root}">
   <div id="site-header"></div>
 ${mainHtml}
   <div id="site-footer"></div>
-  <script src="${root}assets/js/site.js?v=20261223reveal3"></script>
+  <script src="${root}assets/js/site.js?v=20261223footer1"></script>
 </body>
 </html>
 `;

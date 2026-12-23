@@ -135,10 +135,8 @@
     var ctaColumn = `
       <div class="da-footer__col da-footer__col--cta">
         <p class="da-footer__heading">Let's Create Something</p>
-        <div class="da-footer__cta-panel">
-          <p class="da-footer__cta-lead">Your next great experience starts here.</p>
-          <a class="da-footer__cta" href="${ctaHref}">Let's Talk</a>
-        </div>
+        <p class="da-footer__cta-lead">Extraordinary experiences start here.</p>
+        <a class="da-footer__cta" href="${ctaHref}">Let's Create an Experience</a>
         <a class="da-footer__phone" href="tel:+12814198535">281-419-8535</a>
       </div>`;
 

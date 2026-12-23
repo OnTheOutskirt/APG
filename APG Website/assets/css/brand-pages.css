@@ -2504,39 +2504,28 @@ body.brand-maa-page .site-footer--maa .da-footer__logo--maa img {
   object-fit: contain;
 }
 
-/* Footer CTA panel: brand-accent buttons on white card */
-body.brand-agt-page .site-footer--agt .da-footer__cta {
-  background: var(--agt-sport-red, #c4212b);
+/* Footer CTA: shared white outlined pill on navy */
+body.brand-agt-page .site-footer--agt .da-footer__cta,
+body.brand-maa-page .site-footer--maa .da-footer__cta {
+  background: transparent;
   color: #fff;
-  box-shadow: 0 6px 16px rgba(196, 33, 43, 0.28);
+  border-color: #fff;
+  box-shadow: none;
 }
 
 body.brand-agt-page .site-footer--agt .da-footer__cta:hover,
-body.brand-agt-page .site-footer--agt .da-footer__cta:focus-visible {
-  background: #a81c25;
-  color: #fff;
-  box-shadow: 0 8px 20px rgba(196, 33, 43, 0.34);
-}
-
-body.brand-agt-page .site-footer--agt .da-footer__cta:focus-visible {
-  outline-color: var(--agt-sport-red, #c4212b);
-}
-
-body.brand-maa-page .site-footer--maa .da-footer__cta {
-  background: var(--maa-muted-gold, #b99a50);
-  color: var(--maa-deep-slate, #182a32);
-  box-shadow: 0 6px 16px rgba(185, 154, 80, 0.28);
-}
-
+body.brand-agt-page .site-footer--agt .da-footer__cta:focus-visible,
 body.brand-maa-page .site-footer--maa .da-footer__cta:hover,
 body.brand-maa-page .site-footer--maa .da-footer__cta:focus-visible {
-  background: #c7ab5f;
-  color: var(--maa-deep-slate, #182a32);
-  box-shadow: 0 8px 20px rgba(185, 154, 80, 0.34);
+  background: #fff;
+  color: #142c40;
+  border-color: #fff;
+  box-shadow: none;
 }
 
+body.brand-agt-page .site-footer--agt .da-footer__cta:focus-visible,
 body.brand-maa-page .site-footer--maa .da-footer__cta:focus-visible {
-  outline-color: var(--maa-muted-gold, #b99a50);
+  outline-color: #faf9f6;
 }
 
 /* -------------------------------------------------------------------------- */
