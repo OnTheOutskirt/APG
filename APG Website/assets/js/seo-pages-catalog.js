@@ -26,7 +26,7 @@ window.APG_SEO_PAGES = {
   "topics": [
     {
       "slug": "presidents-club",
-      "title": "President's Club",
+      "title": "President's Club Trips",
       "parent": "group-incentive-travel",
       "path": "/group-incentive-travel/presidents-club/"
     },

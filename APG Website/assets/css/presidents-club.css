@@ -1,0 +1,298 @@
+/* President's Club child page. Reuses GIT patterns with club-specific layout. */
+
+.pc-page .git-hero h1 {
+  max-width: 100%;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+@media (min-width: 981px) {
+  .pc-page .git-hero h1 {
+    white-space: nowrap;
+  }
+}
+
+.pc-hero .git-hero__media img {
+  object-position: center 42%;
+}
+
+.pc-hero .git-eyebrow {
+  margin: 0 0 16px;
+  color: rgba(250, 249, 246, 0.78);
+}
+
+.pc-crumb {
+  margin: 22px 0 0;
+  color: rgba(250, 249, 246, 0.72);
+  font-family: var(--da-sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+}
+
+.pc-crumb a {
+  color: rgba(250, 249, 246, 0.82);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(250, 249, 246, 0.28);
+}
+
+.pc-crumb a:hover,
+.pc-crumb a:focus-visible {
+  color: #faf9f6;
+  border-bottom-color: rgba(250, 249, 246, 0.7);
+}
+
+.pc-crumb a:focus-visible {
+  outline: 2px solid #faf9f6;
+  outline-offset: 3px;
+}
+
+.pc-page .git-intro__copy a,
+.pc-built a,
+.pc-earn a,
+.pc-journey a {
+  color: #142c40;
+}
+
+.pc-page .git-intro__media {
+  aspect-ratio: 16 / 10;
+}
+
+.pc-page .git-intro__media img {
+  object-position: center 42%;
+}
+
+.pc-built,
+.pc-earn,
+.pc-journey {
+  padding: 88px 0 92px;
+}
+
+.pc-built {
+  background: #fff;
+}
+
+.pc-earn {
+  background: #faf9f6;
+}
+
+.pc-journey {
+  background: #fff;
+}
+
+.pc-built__inner,
+.pc-earn__inner,
+.pc-journey__inner {
+  width: min(1280px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+.pc-built h2,
+.pc-earn h2,
+.pc-journey h2 {
+  margin: 0;
+  color: #142c40;
+  font-size: clamp(2.15rem, 3.2vw, 3.05rem);
+  line-height: 0.96;
+}
+
+.pc-built__intro,
+.pc-journey__intro {
+  max-width: 42rem;
+  margin-bottom: 40px;
+}
+
+.pc-built__intro p:not(.git-eyebrow),
+.pc-earn__copy p:not(.git-eyebrow),
+.pc-journey__intro p:not(.git-eyebrow) {
+  margin: 16px 0 0;
+  color: #3d3d3d;
+  font-family: var(--da-sans);
+  font-size: 1.06rem;
+  line-height: 1.58;
+}
+
+.pc-beats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(20, 44, 64, 0.12);
+}
+
+.pc-beats li {
+  padding: 28px 28px 8px 0;
+}
+
+.pc-beats li + li {
+  padding-left: 28px;
+  border-left: 1px solid rgba(20, 44, 64, 0.12);
+}
+
+.pc-beats h3,
+.pc-earn h3,
+.pc-journey h3 {
+  margin: 0 0 10px;
+  color: #142c40;
+  font-size: 1.45rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.pc-beats p,
+.pc-earn__list p,
+.pc-journey__list p {
+  margin: 0;
+  max-width: 24rem;
+  color: #3d3d3d;
+  font-family: var(--da-sans);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.pc-earn__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.pc-earn__copy {
+  max-width: 34rem;
+}
+
+.pc-earn__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pc-journey__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid rgba(20, 44, 64, 0.12);
+}
+
+.pc-journey__list li {
+  padding: 28px 28px 28px 0;
+  border-bottom: 1px solid rgba(20, 44, 64, 0.12);
+}
+
+.pc-journey__list li:nth-child(even) {
+  padding-left: 28px;
+  border-left: 1px solid rgba(20, 44, 64, 0.12);
+}
+
+.pc-journey__num {
+  display: block;
+  margin: 0 0 12px;
+  color: rgba(20, 44, 64, 0.42);
+  font-family: var(--da-heading);
+  font-size: 1.15rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.pc-featured__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 36px 56px;
+  align-items: center;
+}
+
+.pc-featured .git-featured__grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pc-featured__copy p {
+  margin: 0 0 22px;
+  max-width: 28rem;
+  color: #3d3d3d;
+  font-family: var(--da-sans);
+  font-size: 1.06rem;
+  line-height: 1.58;
+}
+
+.pc-close .da-close__media img {
+  object-position: center 48%;
+}
+
+@media (max-width: 980px) {
+  .pc-built__inner,
+  .pc-earn__inner,
+  .pc-journey__inner {
+    width: min(1280px, calc(100% - 40px));
+  }
+
+  .pc-built,
+  .pc-earn,
+  .pc-journey {
+    padding: 72px 0;
+  }
+
+  .pc-page .git-hero h1 {
+    white-space: normal;
+    font-size: clamp(2.15rem, 4.6vw, 3.05rem);
+  }
+
+  .pc-beats,
+  .pc-earn__inner,
+  .pc-earn__list,
+  .pc-journey__list {
+    grid-template-columns: 1fr;
+  }
+
+  .pc-beats li,
+  .pc-beats li + li,
+  .pc-journey__list li,
+  .pc-journey__list li:nth-child(even) {
+    padding: 22px 0;
+    border-left: 0;
+  }
+
+  .pc-beats li + li {
+    border-top: 1px solid rgba(20, 44, 64, 0.12);
+  }
+
+  .pc-featured__layout {
+    grid-template-columns: minmax(0, 360px);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pc-built__inner,
+  .pc-earn__inner,
+  .pc-journey__inner {
+    width: min(1280px, calc(100% - 32px));
+  }
+
+  .pc-page .git-hero h1 {
+    font-size: clamp(1.7rem, 7.4vw, 2.2rem);
+    white-space: normal;
+  }
+
+  .pc-built h2,
+  .pc-earn h2,
+  .pc-journey h2 {
+    font-size: 2.05rem;
+  }
+
+  .pc-featured__layout,
+  .pc-featured .git-featured__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pc-crumb {
+    font-size: 0.78rem;
+  }
+}

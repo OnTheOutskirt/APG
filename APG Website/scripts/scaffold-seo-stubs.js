@@ -60,10 +60,10 @@ const topics = [
   {
     parent: "group-incentive-travel",
     slug: "presidents-club",
-    title: "President's Club",
-    metaTitle: "President's Club Trips | Ascent Performance Group",
+    title: "President's Club Trips",
+    metaTitle: "President's Club Trips & Planning | Ascent Performance Group",
     metaDesc:
-      "Plan President's Club trips that recognize top performers with destination experiences, recognition moments, and end-to-end travel support.",
+      "Plan President's Club trips that celebrate top performers with destination experiences, recognition, and end-to-end travel support from Ascent Performance Group.",
     eyebrow: "Incentive Travel",
     h2s: [
       ["Built for Top Performers", "Recognition travel that celebrates the people who drive results."],
@@ -351,8 +351,16 @@ ${sections}
 
 function writePage(relDir, html) {
   const dir = path.join(root, relDir);
+  const file = path.join(dir, "index.html");
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), html, "utf8");
+  if (fs.existsSync(file)) {
+    const existing = fs.readFileSync(file, "utf8");
+    if (!existing.includes("Content outline only")) {
+      console.log("skip designed", relDir + "/index.html");
+      return;
+    }
+  }
+  fs.writeFileSync(file, html, "utf8");
   console.log("wrote", relDir + "/index.html");
 }
 
