@@ -1,0 +1,199 @@
+/* Service hub pages that share the Group Incentive Travel visual language. */
+
+.hub-page .git-hero h1 {
+  max-width: 16ch;
+  white-space: normal;
+}
+
+.hub-page.git-page .git-calculator h2,
+.hub-page .git-calculator h2 {
+  max-width: 18ch;
+}
+
+.hub-page .git-intro__media img {
+  object-position: center 32%;
+}
+
+.meetings-page .git-hero__media img {
+  object-position: center 46%;
+}
+
+.meetings-page .git-intro__media img {
+  object-position: center 22%;
+}
+
+.affinity-page .git-hero__media img {
+  object-position: center 42%;
+}
+
+.affinity-page .git-intro__media img {
+  object-position: center 38%;
+}
+
+.meetings-page .git-programs__list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.meetings-page .git-programs__list li,
+.meetings-page .git-programs__list li:nth-child(odd),
+.meetings-page .git-programs__list li:nth-child(even) {
+  border-right: 1px solid rgba(20, 44, 64, 0.12);
+  border-bottom: 0;
+}
+
+.meetings-page .git-programs__list li:last-child {
+  border-right: 0;
+}
+
+.meetings-page .git-program,
+.meetings-page .git-programs__list li:nth-child(even) .git-program,
+.meetings-page .git-programs__list li:nth-child(3n) .git-program {
+  padding: 28px 24px 28px 0;
+}
+
+.meetings-page .git-programs__list li:nth-child(n + 2) .git-program {
+  padding-left: 24px;
+}
+
+.affinity-page .git-programs__list li:last-child,
+.affinity-page .git-programs__list li:nth-last-child(2):nth-child(odd) {
+  border-bottom: 0;
+}
+
+.hub-industries {
+  background: #fff;
+  padding: 80px 0 88px;
+}
+
+.hub-industries__inner {
+  width: min(1280px, calc(100% - 80px));
+  margin: 0 auto;
+}
+
+.hub-industries h2 {
+  margin: 0;
+  color: #142c40;
+  font-family: var(--da-heading);
+  font-weight: 400;
+  font-size: clamp(2.15rem, 3.2vw, 3.05rem);
+  letter-spacing: 0.03em;
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.hub-industries__intro {
+  max-width: 40rem;
+  margin-bottom: 32px;
+}
+
+.hub-industries__intro p:not(.git-eyebrow) {
+  margin: 16px 0 0;
+  color: #3d3d3d;
+  font-family: var(--da-sans);
+  font-size: 1.06rem;
+  line-height: 1.58;
+}
+
+.hub-industries__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hub-industries__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid rgba(20, 44, 64, 0.18);
+  color: #142c40;
+  font-family: var(--da-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-decoration: none;
+  background: #faf9f6;
+}
+
+.hub-industries__list a:hover,
+.hub-industries__list a:focus-visible {
+  border-color: #142c40;
+  background: #fff;
+}
+
+.hub-industries__list a:focus-visible {
+  outline: 2px solid #142c40;
+  outline-offset: 3px;
+}
+
+.hub-calc-note {
+  color: #142c40;
+  font-family: var(--da-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.meetings-close .da-close__media img {
+  object-position: center 62%;
+}
+
+.affinity-close .da-close__media img {
+  object-position: 38% 52%;
+}
+
+@media (max-width: 980px) {
+  .hub-page .git-hero h1 {
+    max-width: none;
+    white-space: normal;
+  }
+
+  .meetings-page .git-programs__list {
+    grid-template-columns: 1fr;
+  }
+
+  .meetings-page .git-programs__list li,
+  .meetings-page .git-programs__list li:nth-child(odd),
+  .meetings-page .git-programs__list li:nth-child(even),
+  .meetings-page .git-programs__list li:last-child {
+    border-right: 0;
+    border-bottom: 1px solid rgba(20, 44, 64, 0.12);
+  }
+
+  .meetings-page .git-programs__list li:last-child {
+    border-bottom: 0;
+  }
+
+  .meetings-page .git-program,
+  .meetings-page .git-programs__list li:nth-child(even) .git-program,
+  .meetings-page .git-programs__list li:nth-child(n + 2) .git-program {
+    padding: 24px 0;
+  }
+
+  .hub-industries {
+    padding: 72px 0;
+  }
+
+  .hub-industries__inner {
+    width: min(1280px, calc(100% - 40px));
+  }
+}
+
+@media (max-width: 640px) {
+  .hub-page .git-hero h1 {
+    font-size: clamp(1.85rem, 8.2vw, 2.35rem);
+    white-space: normal;
+  }
+
+  .hub-industries__inner {
+    width: min(1280px, calc(100% - 32px));
+  }
+
+  .hub-industries h2 {
+    font-size: 2.05rem;
+  }
+}

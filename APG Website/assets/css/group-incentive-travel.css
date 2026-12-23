@@ -929,7 +929,7 @@ body.is-design-a.git-page {
 }
 
 .git-close .da-close__media img {
-  object-position: center 42%;
+  object-position: 62% 48%;
 }
 
 @media (max-width: 980px) {
