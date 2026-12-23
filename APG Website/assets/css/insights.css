@@ -56,6 +56,7 @@
 }
 
 .ih-lead,
+.ia-excerpt,
 .ia-meta {
   margin: 0;
   font-family: var(--da-sans, "Source Sans 3", system-ui, sans-serif);
@@ -63,6 +64,10 @@
   line-height: 1.6;
   color: rgba(250, 249, 246, 0.86);
   max-width: 40rem;
+}
+
+.ia-excerpt {
+  margin: 0 0 1rem;
 }
 
 .ia-meta {
@@ -342,19 +347,21 @@
 
 .ia-feature {
   margin: 0;
-  background: #142c40;
+  padding: clamp(1.75rem, 4vw, 2.75rem) 0 0;
+  background: transparent;
 }
 
 .ia-feature img {
   display: block;
-  width: min(1180px, 100%);
+  width: min(1180px, calc(100% - 80px));
+  height: auto;
   margin: 0 auto;
-  max-height: min(62vh, 560px);
-  object-fit: cover;
+  max-width: 100%;
+  object-fit: contain;
 }
 
 .ia-body {
-  padding: clamp(2.25rem, 5vw, 3.25rem) 0 clamp(3rem, 7vw, 4.5rem);
+  padding: clamp(1.75rem, 4vw, 2.5rem) 0 clamp(3rem, 7vw, 4.5rem);
 }
 
 .ia-body__inner {
@@ -492,6 +499,10 @@
   .ia-hero__inner,
   .ia-body__inner,
   .ia-more__inner {
+    width: calc(100% - 40px);
+  }
+
+  .ia-feature img {
     width: calc(100% - 40px);
   }
 
