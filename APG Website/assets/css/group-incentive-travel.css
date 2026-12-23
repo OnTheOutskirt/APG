@@ -539,36 +539,36 @@ body.is-design-a.git-page {
 .git-calculator {
   background: #142c40;
   color: #faf9f6;
-  padding: 72px 0 76px;
+  padding: 32px 0 34px;
 }
 
 .git-calculator__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(260px, 0.82fr);
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1.12fr) minmax(280px, 0.88fr);
+  gap: 24px 40px;
   align-items: center;
 }
 
 .git-calculator .git-eyebrow {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   color: rgba(250, 249, 246, 0.72);
 }
 
 .git-calculator h2 {
-  margin: 0 0 14px;
+  margin: 0 0 8px;
   max-width: 18ch;
   color: #faf9f6;
-  font-size: clamp(2.15rem, 3.2vw, 3.05rem);
+  font-size: clamp(1.7rem, 2.3vw, 2.28rem);
   line-height: 0.96;
 }
 
 .git-calculator__copy p:not(.git-eyebrow) {
-  margin: 0 0 26px;
-  max-width: 38rem;
+  margin: 0 0 16px;
+  max-width: 36rem;
   color: rgba(250, 249, 246, 0.88);
   font-family: var(--da-sans);
-  font-size: 1.06rem;
-  line-height: 1.58;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .git-calculator__cta {
@@ -583,39 +583,53 @@ body.is-design-a.git-page {
 }
 
 .git-calculator__visual {
-  position: relative;
-  min-height: 320px;
+  min-width: 0;
 }
 
-.git-calculator__photo {
-  margin: 0 48px 28px 0;
-  overflow: hidden;
-  background: #0d1f2e;
-  aspect-ratio: 4 / 5;
-}
-
-.git-calculator__photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  object-position: center 28%;
-}
-
-.git-calculator__card {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: min(248px, calc(100% - 24px));
-  padding: 20px 20px 18px;
+.git-calc-board {
+  padding: 18px 20px 16px;
   background: #faf9f6;
   color: #142c40;
-  box-shadow: 0 18px 40px rgba(8, 18, 28, 0.28);
+  border-top: 3px solid #1d4463;
 }
 
-.git-calculator__card-kicker {
-  margin: 0 0 14px;
+.git-calc-board__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.git-calc-board__metrics li {
+  min-width: 0;
+  padding: 0 16px;
+  border-right: 1px solid rgba(20, 44, 64, 0.12);
+}
+
+.git-calc-board__metrics li:first-child {
+  padding-left: 0;
+}
+
+.git-calc-board__metrics li:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.git-calc-board__value {
+  display: block;
+  color: #142c40;
+  font-family: var(--da-heading);
+  font-size: clamp(1.7rem, 2.1vw, 2.15rem);
+  letter-spacing: 0.03em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.git-calc-board__label {
+  display: block;
+  margin-top: 6px;
   color: rgba(20, 44, 64, 0.62);
   font-family: var(--da-sans);
   font-size: 0.68rem;
@@ -625,41 +639,43 @@ body.is-design-a.git-page {
   text-transform: uppercase;
 }
 
-.git-calculator__card-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.git-calc-board__range {
   display: grid;
-  gap: 10px;
-}
-
-.git-calculator__card-list li {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(20, 44, 64, 0.12);
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(20, 44, 64, 0.12);
 }
 
-.git-calculator__card-list li:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.git-calculator__card-list span {
-  color: rgba(20, 44, 64, 0.68);
+.git-calc-board__range-label {
+  color: rgba(20, 44, 64, 0.62);
   font-family: var(--da-sans);
-  font-size: 0.86rem;
-  line-height: 1.3;
-}
-
-.git-calculator__card-list strong {
-  color: #142c40;
-  font-family: var(--da-sans);
-  font-size: 0.92rem;
+  font-size: 0.68rem;
   font-weight: 600;
+  letter-spacing: 0.14em;
   line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.git-calc-board__track {
+  display: block;
+  position: relative;
+  height: 7px;
+  overflow: hidden;
+  background: rgba(20, 44, 64, 0.1);
+}
+
+.git-calc-board__track::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 18%;
+  width: 46%;
+  background: #142c40;
 }
 
 /* Articles */
@@ -680,15 +696,16 @@ body.is-design-a.git-page {
 
 .git-articles__list {
   display: grid;
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .git-article {
-  display: grid;
-  grid-template-columns: minmax(180px, 280px) minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   min-height: 100%;
   color: inherit;
   text-decoration: none;
@@ -704,7 +721,8 @@ body.is-design-a.git-page {
 .git-article__media {
   display: block;
   overflow: hidden;
-  min-height: 180px;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
   background: #142c40;
 }
 
@@ -725,9 +743,9 @@ body.is-design-a.git-page {
 .git-article__copy {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  flex: 1 1 auto;
   min-width: 0;
-  padding: 22px 28px 24px;
+  padding: 20px 22px 22px;
 }
 
 .git-article__meta {
@@ -773,7 +791,8 @@ body.is-design-a.git-page {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: auto;
+  padding-top: 16px;
   color: #142c40;
   font-family: var(--da-sans);
   font-size: 0.78rem;
@@ -908,26 +927,27 @@ body.is-design-a.git-page {
   .git-intro,
   .git-programs,
   .git-included,
-  .git-calculator,
   .git-articles,
   .git-faq {
     padding: 72px 0;
   }
 
+  .git-calculator {
+    padding: 36px 0 38px;
+  }
+
   .git-intro__inner,
   .git-calculator__inner {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 24px;
   }
 
   .git-calculator__visual {
-    width: min(420px, 100%);
-    margin: 0 auto;
-    min-height: 0;
+    width: 100%;
   }
 
-  .git-calculator__photo {
-    margin: 0 36px 24px 0;
+  .git-articles__list {
+    gap: 20px;
   }
 
   .git-intro__media {
@@ -979,10 +999,6 @@ body.is-design-a.git-page {
     gap: 28px 14px;
   }
 
-  .git-article {
-    grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
-  }
-
   .git-article__copy {
     padding: 18px 20px 20px;
   }
@@ -1031,22 +1047,33 @@ body.is-design-a.git-page {
     font-size: 2.05rem;
   }
 
-  .git-calculator__photo {
-    margin: 0 20px 20px 0;
+  .git-calculator {
+    padding: 32px 0 34px;
   }
 
-  .git-calculator__card {
-    width: min(220px, calc(100% - 12px));
+  .git-calculator h2 {
+    font-size: 1.85rem;
+  }
+
+  .git-calc-board {
     padding: 16px 16px 14px;
   }
 
-  .git-article {
-    grid-template-columns: 1fr;
+  .git-calc-board__metrics li {
+    padding: 0 10px;
   }
 
-  .git-article__media {
-    min-height: 0;
-    aspect-ratio: 16 / 10;
+  .git-calc-board__value {
+    font-size: 1.55rem;
+  }
+
+  .git-calc-board__range {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .git-articles__list {
+    grid-template-columns: 1fr;
   }
 
   .git-article__copy {
