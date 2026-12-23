@@ -459,3 +459,98 @@
     reduceMotionMq.addListener(onReduceMotionChange);
   }
 })();
+
+/* Subtle entrance reveals for sections as they enter the viewport. */
+(function () {
+  var reduceMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduceMotionMq.matches || !("IntersectionObserver" in window)) return;
+
+  var root = document.documentElement;
+  root.classList.add("has-reveal");
+
+  function isHeroBlock(el) {
+    if (!el || !el.classList) return false;
+    if (el.classList.contains("da-hero") || el.classList.contains("brand-hero") || el.classList.contains("exp-intro")) {
+      return true;
+    }
+    return /(^|\s)[\w-]*hero(\s|$)/.test(el.className);
+  }
+
+  function initReveals() {
+    var main = document.getElementById("content") || document.querySelector("main");
+    var nodes = [];
+
+    if (main) {
+      Array.prototype.forEach.call(main.children, function (el) {
+        if (!el || el.nodeType !== 1) return;
+        if (el.hasAttribute("hidden")) return;
+        if (isHeroBlock(el)) return;
+        var tag = el.tagName;
+        if (tag !== "SECTION" && tag !== "ARTICLE" && tag !== "FIGURE") return;
+        nodes.push(el);
+      });
+    }
+
+    var footer = document.querySelector(".site-footer");
+    if (footer) nodes.push(footer);
+
+    if (!nodes.length) {
+      root.classList.remove("has-reveal");
+      return;
+    }
+
+    function revealIfInView(el) {
+      if (el.classList.contains("is-visible")) return;
+      var rect = el.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      if (!vh) return;
+      if (rect.top < vh * 0.96 && rect.bottom > 0) {
+        el.classList.add("is-visible");
+      }
+    }
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.01, rootMargin: "0px 0px -4% 0px" }
+    );
+
+    nodes.forEach(function (el) {
+      el.classList.add("is-reveal");
+      observer.observe(el);
+      revealIfInView(el);
+    });
+
+    function revealVisibleNow() {
+      nodes.forEach(revealIfInView);
+    }
+
+    window.addEventListener("scroll", revealVisibleNow, { passive: true });
+    window.addEventListener("resize", revealVisibleNow, { passive: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initReveals);
+  } else {
+    initReveals();
+  }
+
+  function onReduceMotionChange() {
+    if (!reduceMotionMq.matches) return;
+    root.classList.remove("has-reveal");
+    document.querySelectorAll(".is-reveal").forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+  }
+
+  if (typeof reduceMotionMq.addEventListener === "function") {
+    reduceMotionMq.addEventListener("change", onReduceMotionChange);
+  } else if (typeof reduceMotionMq.addListener === "function") {
+    reduceMotionMq.addListener(onReduceMotionChange);
+  }
+})();

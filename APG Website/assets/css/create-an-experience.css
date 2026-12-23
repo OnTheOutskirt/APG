@@ -215,6 +215,16 @@ body.is-inquiry {
   animation: inq-in 0.32s ease;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .inq-visual img {
+    animation: inq-in 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  .inq-panel {
+    animation: inq-in 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) 0.08s both;
+  }
+}
+
 .inq-screen h1 {
   margin: 0 0 12px;
   color: var(--inq-navy);
@@ -450,7 +460,9 @@ body.is-inquiry {
 @media (prefers-reduced-motion: reduce) {
   .inq-screen.is-entering,
   .inq-progress__bar,
-  .inq-option {
+  .inq-option,
+  .inq-visual img,
+  .inq-panel {
     animation: none;
     transition: none;
   }

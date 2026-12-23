@@ -56,34 +56,7 @@
   }
 })();
 
-(function () {
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion || !("IntersectionObserver" in window)) return;
-  if (
-    !document.body.classList.contains("brand-agt-page") &&
-    !document.body.classList.contains("brand-maa-page")
-  ) {
-    return;
-  }
-
-  var observer = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
-  );
-
-  document
-    .querySelectorAll(".brand-section, .brand-close, .maa-quote")
-    .forEach(function (el) {
-      el.classList.add("is-reveal");
-      observer.observe(el);
-    });
-})();
+/* Section reveals are handled site-wide in site.js. */
 
 (function () {
   var video = document.querySelector(".brand-hero__video");
