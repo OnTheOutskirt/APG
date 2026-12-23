@@ -170,6 +170,22 @@ function primaryCategory(cats) {
   return cats[0] || "Insights";
 }
 
+const CATEGORY_SLUGS = {
+  "Destination Ideas": "destination-ideas",
+  "Workforce & Motivation": "workforce-motivation",
+  "Meetings & Events Insights": "meetings-events-insights",
+  "Meetings & Event Insights": "meetings-events-insights",
+  "Industry & Program Spotlights": "industry-program-spotlights",
+  "Incentive Strategy & Program Design": "incentive-strategy-program-design",
+};
+
+function categorySlugs(cats) {
+  return (cats || [])
+    .map((name) => CATEGORY_SLUGS[name])
+    .filter(Boolean)
+    .join(" ");
+}
+
 function authorName(post) {
   const author =
     post._embedded &&
@@ -355,6 +371,7 @@ function pageShell({
   description,
   root,
   cssExtra,
+  extraScripts,
   bodyClass,
   mainHtml,
   canonicalPath,
@@ -388,7 +405,7 @@ ${cssExtra || ""}</head>
 ${mainHtml}
   <div id="site-footer"></div>
   <script src="${root}assets/js/site.js?v=20261223footer2"></script>
-</body>
+${extraScripts || ""}</body>
 </html>
 `;
 }
@@ -568,7 +585,9 @@ ${body}
   // Hub page
   const cards = catalog
     .map(
-      (a) => `        <article class="ih-card">
+      (a) => `        <article class="ih-card" data-ih-card data-categories="${escAttr(
+        categorySlugs(a.categories)
+      )}">
           <a class="ih-card__link" href="${escAttr(a.href)}">
             <figure class="ih-card__media">
               ${
@@ -603,10 +622,68 @@ ${body}
 
     <section class="ih-list" aria-label="All insights articles">
       <div class="ih-list__inner">
-        <p class="ih-count">${catalog.length} articles</p>
+        <div class="ih-topics" aria-label="Browse insights by category">
+          <button class="ih-topic" type="button" data-ih-topic="destination-ideas" aria-pressed="false">
+            <span class="ih-topic__image" style="background-image: url('../assets/img/insights/hub/destination-ideas.png');"></span>
+            <span class="ih-topic__overlay" aria-hidden="true"></span>
+            <span class="ih-topic__copy">
+              <span class="ih-topic__title">Destination Ideas</span>
+              <span class="ih-topic__browse">Browse <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+          <button class="ih-topic" type="button" data-ih-topic="workforce-motivation" aria-pressed="false">
+            <span class="ih-topic__image" style="background-image: url('../assets/img/insights/hub/workforce-motivation.png');"></span>
+            <span class="ih-topic__overlay" aria-hidden="true"></span>
+            <span class="ih-topic__copy">
+              <span class="ih-topic__title">Workforce &amp; Motivation</span>
+              <span class="ih-topic__browse">Browse <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+          <button class="ih-topic" type="button" data-ih-topic="meetings-events-insights" aria-pressed="false">
+            <span class="ih-topic__image" style="background-image: url('../assets/img/insights/hub/meetings-events-insights.png');"></span>
+            <span class="ih-topic__overlay" aria-hidden="true"></span>
+            <span class="ih-topic__copy">
+              <span class="ih-topic__title">Meetings &amp; Event Insights</span>
+              <span class="ih-topic__browse">Browse <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+          <button class="ih-topic ih-topic--wide" type="button" data-ih-topic="industry-program-spotlights" aria-pressed="false">
+            <span class="ih-topic__image" style="background-image: url('../assets/img/insights/hub/industry-program-spotlights.png');"></span>
+            <span class="ih-topic__overlay" aria-hidden="true"></span>
+            <span class="ih-topic__copy">
+              <span class="ih-topic__title">Industry &amp; Program Spotlights</span>
+              <span class="ih-topic__browse">Browse <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+          <button class="ih-topic ih-topic--wide" type="button" data-ih-topic="incentive-strategy-program-design" aria-pressed="false">
+            <span class="ih-topic__image" style="background-image: url('../assets/img/insights/hub/incentive-strategy-program-design.png');"></span>
+            <span class="ih-topic__overlay" aria-hidden="true"></span>
+            <span class="ih-topic__copy">
+              <span class="ih-topic__title">Incentive Strategy &amp; Program Design</span>
+              <span class="ih-topic__browse">Browse <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="ih-filters" id="ih-filters">
+          <div class="ih-filters__group" role="group" aria-label="Filter by category">
+            <p class="ih-filters__label" id="ih-filter-label">Quick Filters</p>
+            <div class="ih-filters__chips" aria-labelledby="ih-filter-label">
+              <button class="ih-filter is-active" type="button" data-ih-category="all" aria-pressed="true">All</button>
+              <button class="ih-filter" type="button" data-ih-category="destination-ideas" aria-pressed="false">Destination Ideas</button>
+              <button class="ih-filter" type="button" data-ih-category="workforce-motivation" aria-pressed="false">Workforce &amp; Motivation</button>
+              <button class="ih-filter" type="button" data-ih-category="meetings-events-insights" aria-pressed="false">Meetings &amp; Event Insights</button>
+              <button class="ih-filter" type="button" data-ih-category="industry-program-spotlights" aria-pressed="false">Industry &amp; Program Spotlights</button>
+              <button class="ih-filter" type="button" data-ih-category="incentive-strategy-program-design" aria-pressed="false">Incentive Strategy &amp; Program Design</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="ih-count" id="ih-count">${catalog.length} articles</p>
         <div class="ih-grid">
 ${cards}
         </div>
+        <p class="ih-empty" id="ih-empty" hidden>No resources found for that category.</p>
       </div>
     </section>
 
@@ -626,6 +703,8 @@ ${cards}
     root: "../",
     bodyClass: "insights-hub-page",
     mainHtml: hubMain,
+    extraScripts:
+      '  <script src="../assets/js/insights.js?v=20261223insights5"></script>\n',
     canonicalPath: "/insights-hub/",
   });
 

@@ -212,7 +212,7 @@ body.is-design-a.git-page {
   margin: 0;
   overflow: hidden;
   background: #eceae4;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1;
 }
 
 .git-intro__media img {
@@ -556,10 +556,10 @@ body.is-design-a.git-page {
 
 .git-calculator h2 {
   margin: 0 0 8px;
-  max-width: 18ch;
+  max-width: 16ch;
   color: #faf9f6;
-  font-size: clamp(1.7rem, 2.3vw, 2.28rem);
-  line-height: 0.96;
+  font-size: clamp(2.35rem, 3.4vw, 3.2rem);
+  line-height: 0.94;
 }
 
 .git-calculator__copy p:not(.git-eyebrow) {
@@ -660,12 +660,41 @@ body.is-design-a.git-page {
   white-space: nowrap;
 }
 
+.git-calc-board__figure {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 28px;
+  overflow: hidden;
+}
+
 .git-calc-board__track {
   display: block;
   position: relative;
+  width: 100%;
   height: 7px;
   overflow: hidden;
   background: rgba(20, 44, 64, 0.1);
+}
+
+.git-calc-board__price {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  padding: 0 8px;
+  color: #142c40;
+  font-family: var(--da-heading);
+  font-size: 1.48rem;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  background: rgba(250, 249, 246, 0.82);
+  transform: translate(-50%, -50%);
+  filter: blur(3.6px);
+  opacity: 0.96;
+  user-select: none;
+  pointer-events: none;
 }
 
 .git-calc-board__track::before {
@@ -1052,7 +1081,7 @@ body.is-design-a.git-page {
   }
 
   .git-calculator h2 {
-    font-size: 1.85rem;
+    font-size: 2.45rem;
   }
 
   .git-calc-board {
@@ -1070,6 +1099,11 @@ body.is-design-a.git-page {
   .git-calc-board__range {
     grid-template-columns: 1fr;
     gap: 8px;
+  }
+
+  .git-calc-board__price {
+    font-size: 1.22rem;
+    filter: blur(3.4px);
   }
 
   .git-articles__list {

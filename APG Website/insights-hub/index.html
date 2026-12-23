@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../assets/css/site.css?v=20261223reveal3">
   <link rel="stylesheet" href="../assets/css/design-a.css?v=20261223footer2">
-  <link rel="stylesheet" href="../assets/css/insights.css?v=20261223insights4">
+  <link rel="stylesheet" href="../assets/css/insights.css?v=20261223insights5">
 </head>
 <body class="is-design-a insights-hub-page" data-root="../">
   <div id="site-header"></div>
@@ -34,9 +34,66 @@
 
     <section class="ih-list" aria-label="All insights articles">
       <div class="ih-list__inner">
-        <p class="ih-count">28 articles</p>
+        <div class="ih-topics" aria-label="Browse insights by category">
+          <button class="ih-topic" type="button" data-ih-topic="destination-ideas" aria-pressed="false">
+            <span class="ih-topic__image" style="background-image: url('../assets/img/insights/hub/destination-ideas.png');"></span>
+            <span class="ih-topic__overlay" aria-hidden="true"></span>
+            <span class="ih-topic__copy">
+              <span class="ih-topic__title">Destination Ideas</span>
+              <span class="ih-topic__browse">Browse <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+          <button class="ih-topic" type="button" data-ih-topic="workforce-motivation" aria-pressed="false">
+            <span class="ih-topic__image" style="background-image: url('../assets/img/insights/hub/workforce-motivation.png');"></span>
+            <span class="ih-topic__overlay" aria-hidden="true"></span>
+            <span class="ih-topic__copy">
+              <span class="ih-topic__title">Workforce &amp; Motivation</span>
+              <span class="ih-topic__browse">Browse <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+          <button class="ih-topic" type="button" data-ih-topic="meetings-events-insights" aria-pressed="false">
+            <span class="ih-topic__image" style="background-image: url('../assets/img/insights/hub/meetings-events-insights.png');"></span>
+            <span class="ih-topic__overlay" aria-hidden="true"></span>
+            <span class="ih-topic__copy">
+              <span class="ih-topic__title">Meetings &amp; Event Insights</span>
+              <span class="ih-topic__browse">Browse <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+          <button class="ih-topic ih-topic--wide" type="button" data-ih-topic="industry-program-spotlights" aria-pressed="false">
+            <span class="ih-topic__image" style="background-image: url('../assets/img/insights/hub/industry-program-spotlights.png');"></span>
+            <span class="ih-topic__overlay" aria-hidden="true"></span>
+            <span class="ih-topic__copy">
+              <span class="ih-topic__title">Industry &amp; Program Spotlights</span>
+              <span class="ih-topic__browse">Browse <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+          <button class="ih-topic ih-topic--wide" type="button" data-ih-topic="incentive-strategy-program-design" aria-pressed="false">
+            <span class="ih-topic__image" style="background-image: url('../assets/img/insights/hub/incentive-strategy-program-design.png');"></span>
+            <span class="ih-topic__overlay" aria-hidden="true"></span>
+            <span class="ih-topic__copy">
+              <span class="ih-topic__title">Incentive Strategy &amp; Program Design</span>
+              <span class="ih-topic__browse">Browse <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
+        </div>
+
+        <div class="ih-filters" id="ih-filters">
+          <div class="ih-filters__group" role="group" aria-label="Filter by category">
+            <p class="ih-filters__label" id="ih-filter-label">Quick Filters</p>
+            <div class="ih-filters__chips" aria-labelledby="ih-filter-label">
+              <button class="ih-filter is-active" type="button" data-ih-category="all" aria-pressed="true">All</button>
+              <button class="ih-filter" type="button" data-ih-category="destination-ideas" aria-pressed="false">Destination Ideas</button>
+              <button class="ih-filter" type="button" data-ih-category="workforce-motivation" aria-pressed="false">Workforce &amp; Motivation</button>
+              <button class="ih-filter" type="button" data-ih-category="meetings-events-insights" aria-pressed="false">Meetings &amp; Event Insights</button>
+              <button class="ih-filter" type="button" data-ih-category="industry-program-spotlights" aria-pressed="false">Industry &amp; Program Spotlights</button>
+              <button class="ih-filter" type="button" data-ih-category="incentive-strategy-program-design" aria-pressed="false">Incentive Strategy &amp; Program Design</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="ih-count" id="ih-count">28 articles</p>
         <div class="ih-grid">
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="incentive-strategy-program-design workforce-motivation">
           <a class="ih-card__link" href="./what-is-a-sales-incentive-program/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/what-is-a-sales-incentive-program.jpg" alt="" width="640" height="420" loading="lazy">
@@ -49,7 +106,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="incentive-strategy-program-design meetings-events-insights">
           <a class="ih-card__link" href="./how-to-build-a-budget-for-your-group-incentive-travel-program/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/how-to-build-a-budget-for-your-group-incentive-travel-program.jpg" alt="" width="640" height="420" loading="lazy">
@@ -62,7 +119,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="workforce-motivation">
           <a class="ih-card__link" href="./incentive-travel-outperforms-cash-as-an-employee-reward-across-generations/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/incentive-travel-outperforms-cash-as-an-employee-reward-across-generations.jpg" alt="" width="640" height="420" loading="lazy">
@@ -75,7 +132,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="incentive-strategy-program-design">
           <a class="ih-card__link" href="./creating-high-impact-incentive-travel-programs-around-sporting-events/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/creating-high-impact-incentive-travel-programs-around-sporting-events.jpg" alt="" width="640" height="420" loading="lazy">
@@ -88,7 +145,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="incentive-strategy-program-design">
           <a class="ih-card__link" href="./celebrating-25-years-of-ascent-performance-group/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/celebrating-25-years-of-ascent-performance-group.jpg" alt="" width="640" height="420" loading="lazy">
@@ -101,7 +158,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="destination-ideas">
           <a class="ih-card__link" href="./top-incentive-travel-destinations-2025/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/top-incentive-travel-destinations-2025.jpg" alt="" width="640" height="420" loading="lazy">
@@ -114,7 +171,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="meetings-events-insights">
           <a class="ih-card__link" href="./5-key-features-of-a-successful-business-conference/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/5-key-features-of-a-successful-business-conference.jpg" alt="" width="640" height="420" loading="lazy">
@@ -127,7 +184,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="incentive-strategy-program-design">
           <a class="ih-card__link" href="./irf-survey-reveals-incentive-winners-preferred-destinations-travel-program-elements/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/irf-survey-reveals-incentive-winners-preferred-destinations-travel-program-elements.jpg" alt="" width="640" height="420" loading="lazy">
@@ -140,7 +197,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="workforce-motivation">
           <a class="ih-card__link" href="./gen-z-incentive-travel-trends-tricks/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/gen-z-incentive-travel-trends-tricks.jpg" alt="" width="640" height="420" loading="lazy">
@@ -153,7 +210,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="industry-program-spotlights">
           <a class="ih-card__link" href="./unlocking-success-the-many-benefits-of-incentive-travel-programs-for-insurance-companies/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/unlocking-success-the-many-benefits-of-incentive-travel-programs-for-insurance-companies.jpg" alt="" width="640" height="420" loading="lazy">
@@ -166,7 +223,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="meetings-events-insights">
           <a class="ih-card__link" href="./host-a-corporate-golf-event/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/host-a-corporate-golf-event.jpg" alt="" width="640" height="420" loading="lazy">
@@ -179,7 +236,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="incentive-strategy-program-design">
           <a class="ih-card__link" href="./incentive-travel-improves-the-bottom-line/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/incentive-travel-improves-the-bottom-line.jpg" alt="" width="640" height="420" loading="lazy">
@@ -192,7 +249,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="incentive-strategy-program-design">
           <a class="ih-card__link" href="./u-s-businesses-spend-176-billion-on-incentives-recognition-rewards-incentive-travel-and-corporate-gifting-new-incentive-market-study-shows/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/u-s-businesses-spend-176-billion-on-incentives-recognition-rewards-incentive-travel-and-corporate-gifting-new-incentive-market-study-shows.jpg" alt="" width="640" height="420" loading="lazy">
@@ -205,7 +262,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="workforce-motivation">
           <a class="ih-card__link" href="./creating-high-performing-sales-cultures-through-curated-incentive-travel-experiences/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/creating-high-performing-sales-cultures-through-curated-incentive-travel-experiences.jpg" alt="" width="640" height="420" loading="lazy">
@@ -218,7 +275,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="incentive-strategy-program-design">
           <a class="ih-card__link" href="./creating-your-incentive-travel-strategy-the-ins-and-outs-of-developing-a-rewarding-travel-program-for-your-employees/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/creating-your-incentive-travel-strategy-the-ins-and-outs-of-developing-a-rewarding-travel-program-for-your-employees.jpg" alt="" width="640" height="420" loading="lazy">
@@ -231,7 +288,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="incentive-strategy-program-design">
           <a class="ih-card__link" href="./can-incentive-travel-rewards-increase-sales/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/can-incentive-travel-rewards-increase-sales.jpg" alt="" width="640" height="420" loading="lazy">
@@ -244,7 +301,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="workforce-motivation">
           <a class="ih-card__link" href="./benefits-of-a-motivated-employee-in-the-workplace/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/benefits-of-a-motivated-employee-in-the-workplace.jpg" alt="" width="640" height="420" loading="lazy">
@@ -257,7 +314,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="destination-ideas">
           <a class="ih-card__link" href="./employee-motivation-5-european-destinations-that-deliver/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/employee-motivation-5-european-destinations-that-deliver.jpg" alt="" width="640" height="420" loading="lazy">
@@ -270,7 +327,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="incentive-strategy-program-design">
           <a class="ih-card__link" href="./presidents-clubs-do-they-work/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/presidents-clubs-do-they-work.jpg" alt="" width="640" height="420" loading="lazy">
@@ -283,7 +340,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="workforce-motivation">
           <a class="ih-card__link" href="./recognize-your-top-talent-with-high-quality-travel-vouchers/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/recognize-your-top-talent-with-high-quality-travel-vouchers.jpg" alt="" width="640" height="420" loading="lazy">
@@ -296,7 +353,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="incentive-strategy-program-design">
           <a class="ih-card__link" href="./incentive-travel-programs-top-the-list-for-employee-rewards-recognition/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/incentive-travel-programs-top-the-list-for-employee-rewards-recognition.jpg" alt="" width="640" height="420" loading="lazy">
@@ -309,7 +366,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="workforce-motivation">
           <a class="ih-card__link" href="./most-enviable-work-perks/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/most-enviable-work-perks.jpg" alt="" width="640" height="420" loading="lazy">
@@ -322,7 +379,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="industry-program-spotlights">
           <a class="ih-card__link" href="./create-an-association-travel-program/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/create-an-association-travel-program.jpg" alt="" width="640" height="420" loading="lazy">
@@ -335,7 +392,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="meetings-events-insights">
           <a class="ih-card__link" href="./the-importance-of-in-person-meetings/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/the-importance-of-in-person-meetings.jpg" alt="" width="640" height="420" loading="lazy">
@@ -348,7 +405,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="destination-ideas">
           <a class="ih-card__link" href="./wellness-travel-is-on-the-rise/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/wellness-travel-is-on-the-rise.jpg" alt="" width="640" height="420" loading="lazy">
@@ -361,7 +418,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="destination-ideas">
           <a class="ih-card__link" href="./exotic-locations-among-emerging-incentive-destinations/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/exotic-locations-among-emerging-incentive-destinations.jpg" alt="" width="640" height="420" loading="lazy">
@@ -374,7 +431,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="industry-program-spotlights">
           <a class="ih-card__link" href="./incentive-travel-increases-media-sales/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/incentive-travel-increases-media-sales.jpg" alt="" width="640" height="420" loading="lazy">
@@ -387,7 +444,7 @@
             </div>
           </a>
         </article>
-        <article class="ih-card">
+        <article class="ih-card" data-ih-card data-categories="destination-ideas">
           <a class="ih-card__link" href="./group-travel-to-cuba/">
             <figure class="ih-card__media">
               <img src="../assets/img/insights/group-travel-to-cuba.jpg" alt="" width="640" height="420" loading="lazy">
@@ -401,6 +458,7 @@
           </a>
         </article>
         </div>
+        <p class="ih-empty" id="ih-empty" hidden>No resources found for that category.</p>
       </div>
     </section>
 
@@ -414,5 +472,6 @@
   </main>
   <div id="site-footer"></div>
   <script src="../assets/js/site.js?v=20261223footer2"></script>
+  <script src="../assets/js/insights.js?v=20261223insights5"></script>
 </body>
 </html>
